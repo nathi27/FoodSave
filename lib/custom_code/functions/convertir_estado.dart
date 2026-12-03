@@ -15,10 +15,12 @@ import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/auth/firebase_auth/auth_util.dart';
 
-double? calcularPrecioFinal(
-  double precio,
-  int cantidad,
-) {
-  double precioTotal = precio * cantidad;
-  return precioTotal;
+Estado? convertirEstado(String? valor) {
+  if (valor == null) {
+    return null;
+  }
+
+  return Estado.values.firstWhere(
+    (e) => e.name == valor,
+  );
 }

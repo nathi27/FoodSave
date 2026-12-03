@@ -148,8 +148,7 @@ class _LoginWidgetState extends State<LoginWidget>
                             maxWidth: 570.0,
                           ),
                           decoration: BoxDecoration(
-                            color: FlutterFlowTheme.of(context)
-                                .secondaryBackground,
+                            color: Color(0xFFC3C8C0),
                             boxShadow: [
                               BoxShadow(
                                 blurRadius: 4.0,
@@ -498,9 +497,14 @@ class _LoginWidgetState extends State<LoginWidget>
                                                     .primaryBackground,
                                             suffixIcon: InkWell(
                                               onTap: () async {
-                                                safeSetState(() => _model
-                                                        .passwordVisibility =
-                                                    !_model.passwordVisibility);
+                                                await ffTogglePasswordVisibility(
+                                                  _model.passwordFocusNode,
+                                                  _model.passwordTextController,
+                                                  () => safeSetState(() => _model
+                                                          .passwordVisibility =
+                                                      !_model
+                                                          .passwordVisibility),
+                                                );
                                               },
                                               focusNode: _model
                                                   .passwordPasswordVisibilityFocusNode

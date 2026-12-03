@@ -61,11 +61,6 @@ class ExcedentesRecord extends FirestoreRecord {
   double get precioOriginal => _precioOriginal ?? 0.0;
   bool hasPrecioOriginal() => _precioOriginal != null;
 
-  // "estado" field.
-  Estado? _estado;
-  Estado? get estado => _estado;
-  bool hasEstado() => _estado != null;
-
   // "createdAt" field.
   DateTime? _createdAt;
   DateTime? get createdAt => _createdAt;
@@ -86,6 +81,11 @@ class ExcedentesRecord extends FirestoreRecord {
   DateTime? get horaLimiteRetiro => _horaLimiteRetiro;
   bool hasHoraLimiteRetiro() => _horaLimiteRetiro != null;
 
+  // "estado" field.
+  Estado? _estado;
+  Estado? get estado => _estado;
+  bool hasEstado() => _estado != null;
+
   void _initializeFields() {
     _comercioRef = snapshotData['comercioRef'] as DocumentReference?;
     _comercioNombre = snapshotData['comercioNombre'] as String?;
@@ -98,13 +98,13 @@ class ExcedentesRecord extends FirestoreRecord {
     _cantidadDisponibles = castToType<int>(snapshotData['cantidadDisponibles']);
     _precio = castToType<double>(snapshotData['precio']);
     _precioOriginal = castToType<double>(snapshotData['precioOriginal']);
-    _estado = snapshotData['estado'] is Estado
-        ? snapshotData['estado']
-        : deserializeEnum<Estado>(snapshotData['estado']);
     _createdAt = snapshotData['createdAt'] as DateTime?;
     _updatedAt = snapshotData['updatedAt'] as DateTime?;
     _fotoURL = snapshotData['fotoURL'] as String?;
     _horaLimiteRetiro = snapshotData['horaLimiteRetiro'] as DateTime?;
+    _estado = snapshotData['estado'] is Estado
+        ? snapshotData['estado']
+        : deserializeEnum<Estado>(snapshotData['estado']);
   }
 
   static CollectionReference get collection =>
@@ -150,11 +150,11 @@ Map<String, dynamic> createExcedentesRecordData({
   int? cantidadDisponibles,
   double? precio,
   double? precioOriginal,
-  Estado? estado,
   DateTime? createdAt,
   DateTime? updatedAt,
   String? fotoURL,
   DateTime? horaLimiteRetiro,
+  Estado? estado,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -167,11 +167,11 @@ Map<String, dynamic> createExcedentesRecordData({
       'cantidadDisponibles': cantidadDisponibles,
       'precio': precio,
       'precioOriginal': precioOriginal,
-      'estado': estado,
       'createdAt': createdAt,
       'updatedAt': updatedAt,
       'fotoURL': fotoURL,
       'horaLimiteRetiro': horaLimiteRetiro,
+      'estado': estado,
     }.withoutNulls,
   );
 
@@ -192,11 +192,11 @@ class ExcedentesRecordDocumentEquality implements Equality<ExcedentesRecord> {
         e1?.cantidadDisponibles == e2?.cantidadDisponibles &&
         e1?.precio == e2?.precio &&
         e1?.precioOriginal == e2?.precioOriginal &&
-        e1?.estado == e2?.estado &&
         e1?.createdAt == e2?.createdAt &&
         e1?.updatedAt == e2?.updatedAt &&
         e1?.fotoURL == e2?.fotoURL &&
-        e1?.horaLimiteRetiro == e2?.horaLimiteRetiro;
+        e1?.horaLimiteRetiro == e2?.horaLimiteRetiro &&
+        e1?.estado == e2?.estado;
   }
 
   @override
@@ -210,11 +210,11 @@ class ExcedentesRecordDocumentEquality implements Equality<ExcedentesRecord> {
         e?.cantidadDisponibles,
         e?.precio,
         e?.precioOriginal,
-        e?.estado,
         e?.createdAt,
         e?.updatedAt,
         e?.fotoURL,
-        e?.horaLimiteRetiro
+        e?.horaLimiteRetiro,
+        e?.estado
       ]);
 
   @override

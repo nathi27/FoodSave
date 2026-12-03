@@ -3,10 +3,12 @@ import '/backend/backend.dart';
 import '/backend/firebase_storage/storage.dart';
 import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/form_field_controller.dart';
 import '/flutter_flow/upload_data.dart';
 import '/index.dart';
 import 'package:collection/collection.dart';
@@ -126,9 +128,7 @@ class _PublicarExcedenteAlimentarioWidgetState
                                           size: 30.0,
                                         ),
                                         onPressed: () async {
-                                          context.pushNamed(
-                                              MenuVistasComerciosWidget
-                                                  .routeName);
+                                          context.safePop();
                                         },
                                       ),
                                       Align(
@@ -748,6 +748,125 @@ class _PublicarExcedenteAlimentarioWidgetState
                                             .asValidator(context),
                                       ),
                                     ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ].divide(SizedBox(height: 8.0)),
+                        ),
+                      ].divide(SizedBox(height: 24.0)),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.all(2.0),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.all(2.0),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.max,
+                                children: [
+                                  Text(
+                                    'Categoría',
+                                    style: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .override(
+                                          font: GoogleFonts.oswald(
+                                            fontWeight:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleSmall
+                                                    .fontWeight,
+                                            fontStyle: FontStyle.italic,
+                                          ),
+                                          letterSpacing: 0.0,
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleSmall
+                                                  .fontWeight,
+                                          fontStyle: FontStyle.italic,
+                                        ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ].divide(SizedBox(height: 8.0)),
+                        ),
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              children: [
+                                Expanded(
+                                  child: FlutterFlowDropDown<String>(
+                                    controller:
+                                        _model.dropDownValueController ??=
+                                            FormFieldController<String>(null),
+                                    options: [
+                                      'Almuerzos',
+                                      'Desayunos',
+                                      'Pan',
+                                      'Postres',
+                                      'Vegetales',
+                                      'Carnes',
+                                      'Lacteos'
+                                    ],
+                                    onChanged: (val) => safeSetState(
+                                        () => _model.dropDownValue = val),
+                                    width: 200.0,
+                                    height: 40.0,
+                                    textStyle: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          font: GoogleFonts.inter(
+                                            fontWeight:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontWeight,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMedium
+                                                    .fontStyle,
+                                          ),
+                                          letterSpacing: 0.0,
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMedium
+                                                  .fontStyle,
+                                        ),
+                                    hintText: 'Seleccione una categoría',
+                                    icon: Icon(
+                                      Icons.keyboard_arrow_down_rounded,
+                                      color: FlutterFlowTheme.of(context)
+                                          .secondaryText,
+                                      size: 24.0,
+                                    ),
+                                    fillColor: FlutterFlowTheme.of(context)
+                                        .secondaryBackground,
+                                    elevation: 2.0,
+                                    borderColor: Color(0xE099D034),
+                                    borderWidth: 0.0,
+                                    borderRadius: 8.0,
+                                    margin: EdgeInsetsDirectional.fromSTEB(
+                                        12.0, 0.0, 12.0, 0.0),
+                                    hidesUnderline: true,
+                                    isOverButton: false,
+                                    isSearchable: false,
+                                    isMultiSelect: false,
                                   ),
                                 ),
                               ],
@@ -1552,9 +1671,7 @@ class _PublicarExcedenteAlimentarioWidgetState
                                       ),
                                       singleRecord: true,
                                     ).then((s) => s.firstOrNull);
-                                    if ((_model
-                                                .comercioActual?.reference !=
-                                            null) &&
+                                    if ((_model.comercioActual?.reference != null) &&
                                         (_model.txtNombreTextController
                                                     .text !=
                                                 '') &&
@@ -1569,7 +1686,9 @@ class _PublicarExcedenteAlimentarioWidgetState
                                                 '') &&
                                         (_model.datePicked != null) &&
                                         (_model.uploadedFileUrl_fotoProducto !=
-                                                '')) {
+                                                '') &&
+                                        (_model.dropDownValue != null &&
+                                            _model.dropDownValue != '')) {
                                       await ExcedentesRecord.collection
                                           .doc()
                                           .set(createExcedentesRecordData(
@@ -1596,7 +1715,34 @@ class _PublicarExcedenteAlimentarioWidgetState
                                                 .uploadedFileUrl_fotoProducto,
                                             horaLimiteRetiro: _model.datePicked,
                                             estado: Estado.Activo,
+                                            categoria: () {
+                                              if (_model.dropDownValue ==
+                                                  'Almuerzos') {
+                                                return Catergorias.Almuerzos;
+                                              } else if (_model.dropDownValue ==
+                                                  'Desayunos') {
+                                                return Catergorias.Desayunos;
+                                              } else if (_model.dropDownValue ==
+                                                  'Pan') {
+                                                return Catergorias.Pan;
+                                              } else if (_model.dropDownValue ==
+                                                  'Postres') {
+                                                return Catergorias.Postres;
+                                              } else if (_model.dropDownValue ==
+                                                  'Vegetales') {
+                                                return Catergorias.Vegetales;
+                                              } else if (_model.dropDownValue ==
+                                                  'Carnes') {
+                                                return Catergorias.Carnes;
+                                              } else {
+                                                return Catergorias.Lacteos;
+                                              }
+                                            }(),
                                           ));
+
+                                      context.goNamed(
+                                          MenuVistasComerciosWidget.routeName);
+
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(
                                         SnackBar(
@@ -1615,10 +1761,6 @@ class _PublicarExcedenteAlimentarioWidgetState
                                                   .secondary,
                                         ),
                                       );
-
-                                      context.goNamed(
-                                          ConsultarPublicacionesActivasWidget
-                                              .routeName);
                                     } else {
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(

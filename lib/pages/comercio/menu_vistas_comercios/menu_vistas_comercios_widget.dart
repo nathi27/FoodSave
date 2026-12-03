@@ -430,8 +430,13 @@ class _MenuVistasComerciosWidgetState extends State<MenuVistasComerciosWidget> {
                           padding: EdgeInsetsDirectional.fromSTEB(
                               0.0, 10.0, 0.0, 0.0),
                           child: FFButtonWidget(
-                            onPressed: () {
-                              print('Button pressed ...');
+                            onPressed: () async {
+                              GoRouter.of(context).prepareAuthEvent();
+                              await authManager.signOut();
+                              GoRouter.of(context).clearRedirectLocation();
+
+                              context.goNamedAuth(
+                                  BienvenidosWidget.routeName, context.mounted);
                             },
                             text: 'Cerrar sesión',
                             options: FFButtonOptions(

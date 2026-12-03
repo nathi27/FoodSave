@@ -1,5 +1,6 @@
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/form_field_controller.dart';
 import '/index.dart';
 import 'publicar_excedente_alimentario_widget.dart'
     show PublicarExcedenteAlimentarioWidget;
@@ -23,6 +24,9 @@ class PublicarExcedenteAlimentarioModel
   TextEditingController? txtDescripcionTextController;
   String? Function(BuildContext, String?)?
       txtDescripcionTextControllerValidator;
+  // State field(s) for DropDown widget.
+  String? dropDownValue;
+  FormFieldController<String>? dropDownValueController;
   // State field(s) for txtCantidad widget.
   FocusNode? txtCantidadFocusNode;
   TextEditingController? txtCantidadTextController;

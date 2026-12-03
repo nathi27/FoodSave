@@ -7,7 +7,6 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
-import '/index.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -131,8 +130,7 @@ class _ActualizarEstadoDeReservaWidgetState
                                       size: 24.0,
                                     ),
                                     onPressed: () async {
-                                      context.pushNamed(
-                                          MenuVistasComerciosWidget.routeName);
+                                      context.safePop();
                                     },
                                   ),
                                   Column(
@@ -221,8 +219,14 @@ class _ActualizarEstadoDeReservaWidgetState
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
                               Padding(
-                                padding: EdgeInsets.all(24.0),
+                                padding: EdgeInsets.all(12.0),
                                 child: Container(
+                                  width: MediaQuery.sizeOf(context).width * 1.0,
+                                  height:
+                                      MediaQuery.sizeOf(context).height * 0.6,
+                                  decoration: BoxDecoration(
+                                    color: Color(0xFFE2E9E0),
+                                  ),
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     mainAxisAlignment: MainAxisAlignment.start,
@@ -231,8 +235,7 @@ class _ActualizarEstadoDeReservaWidgetState
                                     children: [
                                       Container(
                                         decoration: BoxDecoration(
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondaryBackground,
+                                          color: Color(0xFFE2E9E0),
                                           borderRadius:
                                               BorderRadius.circular(24.0),
                                           shape: BoxShape.rectangle,
@@ -471,7 +474,7 @@ class _ActualizarEstadoDeReservaWidgetState
                                                 alignment: AlignmentDirectional(
                                                     -1.0, 0.0),
                                                 child: Padding(
-                                                  padding: EdgeInsets.all(8.0),
+                                                  padding: EdgeInsets.all(4.0),
                                                   child: Text(
                                                     'Estado actual:${actualizarEstadoDeReservaReservasRecord.estadoReserva?.name}',
                                                     textAlign: TextAlign.start,
@@ -508,7 +511,7 @@ class _ActualizarEstadoDeReservaWidgetState
                                                           -1.0, 0.0),
                                                   child: Padding(
                                                     padding:
-                                                        EdgeInsets.all(6.0),
+                                                        EdgeInsets.all(4.0),
                                                     child: Text(
                                                       'Nuevo estado *',
                                                       style:
@@ -544,7 +547,7 @@ class _ActualizarEstadoDeReservaWidgetState
                                               ),
                                               Expanded(
                                                 child: Padding(
-                                                  padding: EdgeInsets.all(4.0),
+                                                  padding: EdgeInsets.all(2.0),
                                                   child: FlutterFlowDropDown<
                                                       String>(
                                                     controller: _model
@@ -609,9 +612,8 @@ class _ActualizarEstadoDeReservaWidgetState
                                                               .secondaryText,
                                                       size: 24.0,
                                                     ),
-                                                    fillColor: FlutterFlowTheme
-                                                            .of(context)
-                                                        .secondaryBackground,
+                                                    fillColor:
+                                                        Color(0xFFE2E9E0),
                                                     elevation: 2.0,
                                                     borderColor:
                                                         Colors.transparent,
@@ -808,9 +810,8 @@ class _ActualizarEstadoDeReservaWidgetState
                                                                       8.0),
                                                         ),
                                                         filled: true,
-                                                        fillColor: FlutterFlowTheme
-                                                                .of(context)
-                                                            .secondaryBackground,
+                                                        fillColor:
+                                                            Color(0xFFE2E9E0),
                                                       ),
                                                       style:
                                                           FlutterFlowTheme.of(

@@ -1,4 +1,3 @@
-import '/backend/backend.dart';
 import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
@@ -13,14 +12,14 @@ class VisualizarExcedentesDisponiblesModel
 
   Catergorias? categoriaSeleccionada;
 
+  String? busquedaExcedente;
+
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for searchBar widget.
   FocusNode? searchBarFocusNode;
   TextEditingController? searchBarTextController;
   String? Function(BuildContext, String?)? searchBarTextControllerValidator;
-  List<ExcedentesRecord> simpleSearchResults1 = [];
-  List<ExcedentesRecord> simpleSearchResults2 = [];
   // State field(s) for DropDown widget.
   String? dropDownValue;
   FormFieldController<String>? dropDownValueController;

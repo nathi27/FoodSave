@@ -1,10 +1,15 @@
+import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/index.dart';
+import '/flutter_flow/form_field_controller.dart';
 import 'modificar_publicacion_widget.dart' show ModificarPublicacionWidget;
 import 'package:flutter/material.dart';
 
 class ModificarPublicacionModel
     extends FlutterFlowModel<ModificarPublicacionWidget> {
+  ///  Local state fields for this page.
+
+  Estado? estadoProducto;
+
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for TextField widget.
@@ -23,6 +28,9 @@ class ModificarPublicacionModel
   FocusNode? textFieldFocusNode4;
   TextEditingController? textController4;
   String? Function(BuildContext, String?)? textController4Validator;
+  // State field(s) for DropDown widget.
+  String? dropDownValue;
+  FormFieldController<String>? dropDownValueController;
 
   @override
   void initState(BuildContext context) {}

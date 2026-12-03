@@ -6,6 +6,10 @@ import 'package:flutter/material.dart';
 
 class ConsultarPublicacionesActivasModel
     extends FlutterFlowModel<ConsultarPublicacionesActivasWidget> {
+  ///  Local state fields for this page.
+
+  String? nombreBusqueda;
+
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for searchBar widget.

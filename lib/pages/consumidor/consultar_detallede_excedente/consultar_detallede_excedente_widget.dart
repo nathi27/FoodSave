@@ -168,476 +168,464 @@ class _ConsultarDetalledeExcedenteWidgetState
                                                       .designToken
                                                       .spacing
                                                       .sm),
-                                              child: Container(
-                                                width:
-                                                    MediaQuery.sizeOf(context)
+                                              child: StreamBuilder<UsersRecord>(
+                                                stream: UsersRecord.getDocument(
+                                                    currentUserReference!),
+                                                builder: (context, snapshot) {
+                                                  // Customize what your widget looks like when it's loading.
+                                                  if (!snapshot.hasData) {
+                                                    return Center(
+                                                      child: SizedBox(
+                                                        width: 50.0,
+                                                        height: 50.0,
+                                                        child:
+                                                            CircularProgressIndicator(
+                                                          valueColor:
+                                                              AlwaysStoppedAnimation<
+                                                                  Color>(
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .primary,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    );
+                                                  }
+
+                                                  final containerUsersRecord =
+                                                      snapshot.data!;
+
+                                                  return Container(
+                                                    width: MediaQuery.sizeOf(
+                                                                context)
                                                             .width *
                                                         1.0,
-                                                height:
-                                                    MediaQuery.sizeOf(context)
+                                                    height: MediaQuery.sizeOf(
+                                                                context)
                                                             .height *
                                                         1.0,
-                                                decoration: BoxDecoration(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryBackground,
-                                                ),
-                                                child: Column(
-                                                  mainAxisSize:
-                                                      MainAxisSize.max,
-                                                  children: [
-                                                    Padding(
-                                                      padding: EdgeInsets.all(
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .designToken
-                                                              .spacing
-                                                              .sm),
-                                                      child: Row(
-                                                        mainAxisSize:
-                                                            MainAxisSize.max,
-                                                        mainAxisAlignment:
-                                                            (FFMainAxisAlignment
-                                                                    .center)
-                                                                .flutterValue,
-                                                        children: [
-                                                          Column(
+                                                    decoration: BoxDecoration(
+                                                      color: Color(0xFFF0FADD),
+                                                    ),
+                                                    child: Column(
+                                                      mainAxisSize:
+                                                          MainAxisSize.max,
+                                                      children: [
+                                                        Padding(
+                                                          padding: EdgeInsets.all(
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .designToken
+                                                                  .spacing
+                                                                  .sm),
+                                                          child: Row(
                                                             mainAxisSize:
                                                                 MainAxisSize
                                                                     .max,
+                                                            mainAxisAlignment:
+                                                                (FFMainAxisAlignment
+                                                                        .center)
+                                                                    .flutterValue,
                                                             children: [
-                                                              Padding(
-                                                                padding: EdgeInsets.all(
-                                                                    FlutterFlowTheme.of(
+                                                              Column(
+                                                                mainAxisSize:
+                                                                    MainAxisSize
+                                                                        .max,
+                                                                children: [
+                                                                  Padding(
+                                                                    padding: EdgeInsets.all(FlutterFlowTheme.of(
                                                                             context)
                                                                         .designToken
                                                                         .spacing
                                                                         .sm),
-                                                                child:
-                                                                    Container(
-                                                                  width: 200.0,
-                                                                  height: 200.0,
-                                                                  decoration:
-                                                                      BoxDecoration(
-                                                                    color: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .secondaryBackground,
-                                                                  ),
-                                                                  child:
-                                                                      Padding(
-                                                                    padding: EdgeInsetsDirectional
-                                                                        .fromSTEB(
+                                                                    child:
+                                                                        Container(
+                                                                      width:
+                                                                          200.0,
+                                                                      height:
+                                                                          200.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        color: Color(
+                                                                            0xFFF0FADD),
+                                                                      ),
+                                                                      child:
+                                                                          Padding(
+                                                                        padding: EdgeInsetsDirectional.fromSTEB(
                                                                             0.0,
                                                                             10.0,
                                                                             0.0,
                                                                             10.0),
-                                                                    child:
-                                                                        ClipRRect(
-                                                                      borderRadius:
-                                                                          BorderRadius.circular(
-                                                                              8.0),
-                                                                      child: Image
-                                                                          .network(
-                                                                        consultarDetalledeExcedenteExcedentesRecord
-                                                                            .fotoURL,
-                                                                        width:
-                                                                            200.0,
-                                                                        height:
-                                                                            200.0,
-                                                                        fit: BoxFit
-                                                                            .cover,
+                                                                        child:
+                                                                            ClipRRect(
+                                                                          borderRadius:
+                                                                              BorderRadius.circular(8.0),
+                                                                          child:
+                                                                              Image.network(
+                                                                            consultarDetalledeExcedenteExcedentesRecord.fotoURL,
+                                                                            width:
+                                                                                200.0,
+                                                                            height:
+                                                                                200.0,
+                                                                            fit:
+                                                                                BoxFit.cover,
+                                                                          ),
+                                                                        ),
                                                                       ),
                                                                     ),
                                                                   ),
-                                                                ),
+                                                                ],
                                                               ),
                                                             ],
                                                           ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                    Padding(
-                                                      padding:
-                                                          EdgeInsetsDirectional
-                                                              .fromSTEB(
-                                                                  10.0,
-                                                                  0.0,
-                                                                  10.0,
-                                                                  0.0),
-                                                      child: Column(
-                                                        mainAxisSize:
-                                                            MainAxisSize.max,
-                                                        children: [
-                                                          Row(
-                                                            mainAxisSize:
-                                                                MainAxisSize
-                                                                    .max,
-                                                            children: [
-                                                              Flexible(
-                                                                child:
-                                                                    Container(
-                                                                  width: MediaQuery.sizeOf(
-                                                                              context)
-                                                                          .width *
-                                                                      1.0,
-                                                                  height: 46.0,
-                                                                  decoration:
-                                                                      BoxDecoration(
-                                                                    color: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .secondaryBackground,
-                                                                    border:
-                                                                        Border
-                                                                            .all(
-                                                                      color: Color(
-                                                                          0xFFA2A2A2),
-                                                                    ),
-                                                                  ),
-                                                                  child: Align(
-                                                                    alignment:
-                                                                        AlignmentDirectional(
-                                                                            -1.0,
-                                                                            0.0),
-                                                                    child:
-                                                                        Padding(
-                                                                      padding: EdgeInsets.all(FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .designToken
-                                                                          .spacing
-                                                                          .sm),
-                                                                      child:
-                                                                          Text(
-                                                                        'Nombre Producto:${consultarDetalledeExcedenteExcedentesRecord.nombre}',
-                                                                        style: FlutterFlowTheme.of(context)
-                                                                            .headlineMedium
-                                                                            .override(
-                                                                              font: GoogleFonts.oswald(
-                                                                                fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
-                                                                                fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
-                                                                              ),
-                                                                              fontSize: 20.0,
-                                                                              letterSpacing: 0.0,
-                                                                              fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
-                                                                              fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
-                                                                            ),
-                                                                      ),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                          Row(
-                                                            mainAxisSize:
-                                                                MainAxisSize
-                                                                    .max,
-                                                            children: [
-                                                              Flexible(
-                                                                child:
-                                                                    Container(
-                                                                  width: MediaQuery.sizeOf(
-                                                                              context)
-                                                                          .width *
-                                                                      1.0,
-                                                                  height: 46.0,
-                                                                  decoration:
-                                                                      BoxDecoration(
-                                                                    color: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .secondaryBackground,
-                                                                    border:
-                                                                        Border
-                                                                            .all(
-                                                                      color: Color(
-                                                                          0xFFA2A2A2),
-                                                                    ),
-                                                                  ),
-                                                                  child:
-                                                                      Padding(
-                                                                    padding: EdgeInsets.all(FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .designToken
-                                                                        .spacing
-                                                                        .sm),
-                                                                    child: Text(
-                                                                      'Retirar antes de las:${consultarDetalledeExcedenteExcedentesRecord.horaLimiteRetiro?.toString()}',
-                                                                      style: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .headlineMedium
-                                                                          .override(
-                                                                            font:
-                                                                                GoogleFonts.oswald(
-                                                                              fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
-                                                                              fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
-                                                                            ),
-                                                                            fontSize:
-                                                                                20.0,
-                                                                            letterSpacing:
-                                                                                0.0,
-                                                                            fontWeight:
-                                                                                FlutterFlowTheme.of(context).headlineMedium.fontWeight,
-                                                                            fontStyle:
-                                                                                FlutterFlowTheme.of(context).headlineMedium.fontStyle,
-                                                                          ),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                          Row(
-                                                            mainAxisSize:
-                                                                MainAxisSize
-                                                                    .max,
-                                                            children: [
-                                                              Flexible(
-                                                                child:
-                                                                    Container(
-                                                                  width: MediaQuery.sizeOf(
-                                                                              context)
-                                                                          .width *
-                                                                      1.0,
-                                                                  height: 46.0,
-                                                                  decoration:
-                                                                      BoxDecoration(
-                                                                    color: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .secondaryBackground,
-                                                                    border:
-                                                                        Border
-                                                                            .all(
-                                                                      color: Color(
-                                                                          0xFFA2A2A2),
-                                                                    ),
-                                                                  ),
-                                                                  child:
-                                                                      Padding(
-                                                                    padding: EdgeInsets.all(FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .designToken
-                                                                        .spacing
-                                                                        .sm),
-                                                                    child: Text(
-                                                                      'Cantidad Disponible:${consultarDetalledeExcedenteExcedentesRecord.cantidadDisponibles.toString()}',
-                                                                      style: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .headlineMedium
-                                                                          .override(
-                                                                            font:
-                                                                                GoogleFonts.oswald(
-                                                                              fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
-                                                                              fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
-                                                                            ),
-                                                                            fontSize:
-                                                                                20.0,
-                                                                            letterSpacing:
-                                                                                0.0,
-                                                                            fontWeight:
-                                                                                FlutterFlowTheme.of(context).headlineMedium.fontWeight,
-                                                                            fontStyle:
-                                                                                FlutterFlowTheme.of(context).headlineMedium.fontStyle,
-                                                                          ),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                          Row(
-                                                            mainAxisSize:
-                                                                MainAxisSize
-                                                                    .max,
-                                                            children: [
-                                                              Flexible(
-                                                                child:
-                                                                    Container(
-                                                                  width: MediaQuery.sizeOf(
-                                                                              context)
-                                                                          .width *
-                                                                      1.0,
-                                                                  height: 46.0,
-                                                                  decoration:
-                                                                      BoxDecoration(
-                                                                    color: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .secondaryBackground,
-                                                                    border:
-                                                                        Border
-                                                                            .all(
-                                                                      color: Color(
-                                                                          0xFFA2A2A2),
-                                                                    ),
-                                                                  ),
-                                                                  child:
-                                                                      Padding(
-                                                                    padding: EdgeInsets.all(FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .designToken
-                                                                        .spacing
-                                                                        .sm),
-                                                                    child: Text(
-                                                                      'Precio:${consultarDetalledeExcedenteExcedentesRecord.precio.toString()}',
-                                                                      style: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .headlineMedium
-                                                                          .override(
-                                                                            font:
-                                                                                GoogleFonts.oswald(
-                                                                              fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
-                                                                              fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
-                                                                            ),
-                                                                            fontSize:
-                                                                                20.0,
-                                                                            letterSpacing:
-                                                                                0.0,
-                                                                            fontWeight:
-                                                                                FlutterFlowTheme.of(context).headlineMedium.fontWeight,
-                                                                            fontStyle:
-                                                                                FlutterFlowTheme.of(context).headlineMedium.fontStyle,
-                                                                          ),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                          Row(
-                                                            mainAxisSize:
-                                                                MainAxisSize
-                                                                    .max,
-                                                            children: [
-                                                              Flexible(
-                                                                child:
-                                                                    Container(
-                                                                  width: MediaQuery.sizeOf(
-                                                                              context)
-                                                                          .width *
-                                                                      1.0,
-                                                                  height: 80.0,
-                                                                  decoration:
-                                                                      BoxDecoration(
-                                                                    color: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .secondaryBackground,
-                                                                    border:
-                                                                        Border
-                                                                            .all(
-                                                                      color: Color(
-                                                                          0xFFA2A2A2),
-                                                                    ),
-                                                                  ),
-                                                                  child:
-                                                                      Padding(
-                                                                    padding: EdgeInsets.all(FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .designToken
-                                                                        .spacing
-                                                                        .sm),
-                                                                    child: Text(
-                                                                      'Detalle:${consultarDetalledeExcedenteExcedentesRecord.descripcion}',
-                                                                      style: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .headlineMedium
-                                                                          .override(
-                                                                            font:
-                                                                                GoogleFonts.oswald(
-                                                                              fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
-                                                                              fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
-                                                                            ),
-                                                                            fontSize:
-                                                                                20.0,
-                                                                            letterSpacing:
-                                                                                0.0,
-                                                                            fontWeight:
-                                                                                FlutterFlowTheme.of(context).headlineMedium.fontWeight,
-                                                                            fontStyle:
-                                                                                FlutterFlowTheme.of(context).headlineMedium.fontStyle,
-                                                                          ),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                        ].divide(SizedBox(
-                                                            height: 20.0)),
-                                                      ),
-                                                    ),
-                                                    Column(
-                                                      mainAxisSize:
-                                                          MainAxisSize.max,
-                                                      mainAxisAlignment:
-                                                          (FFMainAxisAlignment
-                                                                  .end)
-                                                              .flutterValue,
-                                                      children: [
+                                                        ),
                                                         Padding(
                                                           padding:
                                                               EdgeInsetsDirectional
                                                                   .fromSTEB(
-                                                                      0.0,
                                                                       10.0,
                                                                       0.0,
+                                                                      10.0,
                                                                       0.0),
-                                                          child: FFButtonWidget(
-                                                            onPressed:
-                                                                () async {
-                                                              if (consultarDetalledeExcedenteExcedentesRecord
-                                                                      .cantidadDisponibles >
-                                                                  0) {
-                                                                var reservasRecordReference =
-                                                                    ReservasRecord
-                                                                        .collection
-                                                                        .doc();
-                                                                await reservasRecordReference
-                                                                    .set(
-                                                                        createReservasRecordData(
-                                                                  excedenteRef:
-                                                                      widget
-                                                                          .excedenteRef,
-                                                                  consumidorRef:
-                                                                      currentUserReference,
-                                                                  comercioRef:
-                                                                      consultarDetalledeExcedenteExcedentesRecord
-                                                                          .comercioRef,
-                                                                  nombreProducto:
-                                                                      consultarDetalledeExcedenteExcedentesRecord
-                                                                          .nombre,
-                                                                  comercioNombre:
-                                                                      consultarDetalledeExcedenteExcedentesRecord
-                                                                          .comercioNombre,
-                                                                  consumidorNombre:
-                                                                      currentUserDisplayName,
-                                                                  precioUnitario:
-                                                                      consultarDetalledeExcedenteExcedentesRecord
+                                                          child: Column(
+                                                            mainAxisSize:
+                                                                MainAxisSize
+                                                                    .max,
+                                                            children: [
+                                                              Row(
+                                                                mainAxisSize:
+                                                                    MainAxisSize
+                                                                        .max,
+                                                                children: [
+                                                                  Flexible(
+                                                                    child:
+                                                                        Container(
+                                                                      width: MediaQuery.sizeOf(context)
+                                                                              .width *
+                                                                          1.0,
+                                                                      height:
+                                                                          46.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        color: Color(
+                                                                            0xFFF0FADD),
+                                                                        border:
+                                                                            Border.all(
+                                                                          color:
+                                                                              Color(0xFFA2A2A2),
+                                                                        ),
+                                                                      ),
+                                                                      child:
+                                                                          Align(
+                                                                        alignment: AlignmentDirectional(
+                                                                            -1.0,
+                                                                            0.0),
+                                                                        child:
+                                                                            Padding(
+                                                                          padding: EdgeInsets.all(FlutterFlowTheme.of(context)
+                                                                              .designToken
+                                                                              .spacing
+                                                                              .sm),
+                                                                          child:
+                                                                              Text(
+                                                                            'Nombre Producto:${consultarDetalledeExcedenteExcedentesRecord.nombre}',
+                                                                            style: FlutterFlowTheme.of(context).headlineMedium.override(
+                                                                                  font: GoogleFonts.oswald(
+                                                                                    fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
+                                                                                    fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
+                                                                                  ),
+                                                                                  fontSize: 20.0,
+                                                                                  letterSpacing: 0.0,
+                                                                                  fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
+                                                                                ),
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                              Row(
+                                                                mainAxisSize:
+                                                                    MainAxisSize
+                                                                        .max,
+                                                                children: [
+                                                                  Flexible(
+                                                                    child:
+                                                                        Container(
+                                                                      width: MediaQuery.sizeOf(context)
+                                                                              .width *
+                                                                          1.0,
+                                                                      height:
+                                                                          46.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        color: Color(
+                                                                            0xFFF0FADD),
+                                                                        border:
+                                                                            Border.all(
+                                                                          color:
+                                                                              Color(0xFFA2A2A2),
+                                                                        ),
+                                                                      ),
+                                                                      child:
+                                                                          Padding(
+                                                                        padding: EdgeInsets.all(FlutterFlowTheme.of(context)
+                                                                            .designToken
+                                                                            .spacing
+                                                                            .sm),
+                                                                        child:
+                                                                            Text(
+                                                                          'Retirar antes de las:${consultarDetalledeExcedenteExcedentesRecord.horaLimiteRetiro?.toString()}',
+                                                                          style: FlutterFlowTheme.of(context)
+                                                                              .headlineMedium
+                                                                              .override(
+                                                                                font: GoogleFonts.oswald(
+                                                                                  fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
+                                                                                ),
+                                                                                fontSize: 20.0,
+                                                                                letterSpacing: 0.0,
+                                                                                fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
+                                                                                fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
+                                                                              ),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                              Row(
+                                                                mainAxisSize:
+                                                                    MainAxisSize
+                                                                        .max,
+                                                                children: [
+                                                                  Flexible(
+                                                                    child:
+                                                                        Container(
+                                                                      width: MediaQuery.sizeOf(context)
+                                                                              .width *
+                                                                          1.0,
+                                                                      height:
+                                                                          46.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        color: Color(
+                                                                            0xFFF0FADD),
+                                                                        border:
+                                                                            Border.all(
+                                                                          color:
+                                                                              Color(0xFFA2A2A2),
+                                                                        ),
+                                                                      ),
+                                                                      child:
+                                                                          Padding(
+                                                                        padding: EdgeInsets.all(FlutterFlowTheme.of(context)
+                                                                            .designToken
+                                                                            .spacing
+                                                                            .sm),
+                                                                        child:
+                                                                            Text(
+                                                                          'Cantidad Disponible:${consultarDetalledeExcedenteExcedentesRecord.cantidadDisponibles.toString()}',
+                                                                          style: FlutterFlowTheme.of(context)
+                                                                              .headlineMedium
+                                                                              .override(
+                                                                                font: GoogleFonts.oswald(
+                                                                                  fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
+                                                                                ),
+                                                                                fontSize: 20.0,
+                                                                                letterSpacing: 0.0,
+                                                                                fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
+                                                                                fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
+                                                                              ),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                              Row(
+                                                                mainAxisSize:
+                                                                    MainAxisSize
+                                                                        .max,
+                                                                children: [
+                                                                  Flexible(
+                                                                    child:
+                                                                        Container(
+                                                                      width: MediaQuery.sizeOf(context)
+                                                                              .width *
+                                                                          1.0,
+                                                                      height:
+                                                                          46.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        color: Color(
+                                                                            0xFFF0FADD),
+                                                                        border:
+                                                                            Border.all(
+                                                                          color:
+                                                                              Color(0xFFA2A2A2),
+                                                                        ),
+                                                                      ),
+                                                                      child:
+                                                                          Padding(
+                                                                        padding: EdgeInsets.all(FlutterFlowTheme.of(context)
+                                                                            .designToken
+                                                                            .spacing
+                                                                            .sm),
+                                                                        child:
+                                                                            Text(
+                                                                          'Precio:${consultarDetalledeExcedenteExcedentesRecord.precio.toString()}',
+                                                                          style: FlutterFlowTheme.of(context)
+                                                                              .headlineMedium
+                                                                              .override(
+                                                                                font: GoogleFonts.oswald(
+                                                                                  fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
+                                                                                ),
+                                                                                fontSize: 20.0,
+                                                                                letterSpacing: 0.0,
+                                                                                fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
+                                                                                fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
+                                                                              ),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                              Row(
+                                                                mainAxisSize:
+                                                                    MainAxisSize
+                                                                        .max,
+                                                                children: [
+                                                                  Flexible(
+                                                                    child:
+                                                                        Container(
+                                                                      width: MediaQuery.sizeOf(context)
+                                                                              .width *
+                                                                          1.0,
+                                                                      height:
+                                                                          80.0,
+                                                                      decoration:
+                                                                          BoxDecoration(
+                                                                        color: Color(
+                                                                            0xFFF0FADD),
+                                                                        border:
+                                                                            Border.all(
+                                                                          color:
+                                                                              Color(0xFFA2A2A2),
+                                                                        ),
+                                                                      ),
+                                                                      child:
+                                                                          Padding(
+                                                                        padding: EdgeInsets.all(FlutterFlowTheme.of(context)
+                                                                            .designToken
+                                                                            .spacing
+                                                                            .sm),
+                                                                        child:
+                                                                            Text(
+                                                                          'Detalle:${consultarDetalledeExcedenteExcedentesRecord.descripcion}',
+                                                                          style: FlutterFlowTheme.of(context)
+                                                                              .headlineMedium
+                                                                              .override(
+                                                                                font: GoogleFonts.oswald(
+                                                                                  fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
+                                                                                ),
+                                                                                fontSize: 20.0,
+                                                                                letterSpacing: 0.0,
+                                                                                fontWeight: FlutterFlowTheme.of(context).headlineMedium.fontWeight,
+                                                                                fontStyle: FlutterFlowTheme.of(context).headlineMedium.fontStyle,
+                                                                              ),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            ].divide(SizedBox(
+                                                                height: 20.0)),
+                                                          ),
+                                                        ),
+                                                        Column(
+                                                          mainAxisSize:
+                                                              MainAxisSize.max,
+                                                          mainAxisAlignment:
+                                                              (FFMainAxisAlignment
+                                                                      .end)
+                                                                  .flutterValue,
+                                                          children: [
+                                                            Padding(
+                                                              padding:
+                                                                  EdgeInsetsDirectional
+                                                                      .fromSTEB(
+                                                                          0.0,
+                                                                          10.0,
+                                                                          0.0,
+                                                                          0.0),
+                                                              child:
+                                                                  FFButtonWidget(
+                                                                onPressed:
+                                                                    () async {
+                                                                  if (consultarDetalledeExcedenteExcedentesRecord
+                                                                          .cantidadDisponibles >
+                                                                      0) {
+                                                                    var reservasRecordReference =
+                                                                        ReservasRecord
+                                                                            .collection
+                                                                            .doc();
+                                                                    await reservasRecordReference
+                                                                        .set(
+                                                                            createReservasRecordData(
+                                                                      excedenteRef:
+                                                                          widget
+                                                                              .excedenteRef,
+                                                                      consumidorRef:
+                                                                          currentUserReference,
+                                                                      comercioRef:
+                                                                          consultarDetalledeExcedenteExcedentesRecord
+                                                                              .comercioRef,
+                                                                      nombreProducto:
+                                                                          consultarDetalledeExcedenteExcedentesRecord
+                                                                              .nombre,
+                                                                      comercioNombre:
+                                                                          consultarDetalledeExcedenteExcedentesRecord
+                                                                              .comercioNombre,
+                                                                      consumidorNombre:
+                                                                          containerUsersRecord
+                                                                              .displayName,
+                                                                      precioUnitario:
+                                                                          consultarDetalledeExcedenteExcedentesRecord
+                                                                              .precio,
+                                                                      total: consultarDetalledeExcedenteExcedentesRecord
                                                                           .precio,
-                                                                  total:
-                                                                      consultarDetalledeExcedenteExcedentesRecord
-                                                                          .precio,
-                                                                  cantidad: 1,
-                                                                  estadoReserva:
-                                                                      EstadoReserva
-                                                                          .Pendiente,
-                                                                  horaLimiteRetiro:
-                                                                      consultarDetalledeExcedenteExcedentesRecord
-                                                                          .horaLimiteRetiro,
-                                                                  recordatorioEnviado:
-                                                                      false,
-                                                                  createdAt:
-                                                                      getCurrentTimestamp,
-                                                                  updatedAt:
-                                                                      getCurrentTimestamp,
-                                                                ));
-                                                                _model.reservaCreada =
-                                                                    ReservasRecord
-                                                                        .getDocumentFromData(
+                                                                      cantidad:
+                                                                          1,
+                                                                      estadoReserva:
+                                                                          EstadoReserva
+                                                                              .Pendiente,
+                                                                      horaLimiteRetiro:
+                                                                          consultarDetalledeExcedenteExcedentesRecord
+                                                                              .horaLimiteRetiro,
+                                                                      recordatorioEnviado:
+                                                                          false,
+                                                                      createdAt:
+                                                                          getCurrentTimestamp,
+                                                                      updatedAt:
+                                                                          getCurrentTimestamp,
+                                                                    ));
+                                                                    _model.reservaCreada =
+                                                                        ReservasRecord.getDocumentFromData(
                                                                             createReservasRecordData(
                                                                               excedenteRef: widget.excedenteRef,
                                                                               consumidorRef: currentUserReference,
                                                                               comercioRef: consultarDetalledeExcedenteExcedentesRecord.comercioRef,
                                                                               nombreProducto: consultarDetalledeExcedenteExcedentesRecord.nombre,
                                                                               comercioNombre: consultarDetalledeExcedenteExcedentesRecord.comercioNombre,
-                                                                              consumidorNombre: currentUserDisplayName,
+                                                                              consumidorNombre: containerUsersRecord.displayName,
                                                                               precioUnitario: consultarDetalledeExcedenteExcedentesRecord.precio,
                                                                               total: consultarDetalledeExcedenteExcedentesRecord.precio,
                                                                               cantidad: 1,
@@ -649,88 +637,82 @@ class _ConsultarDetalledeExcedenteWidgetState
                                                                             ),
                                                                             reservasRecordReference);
 
-                                                                await widget
-                                                                    .excedenteRef!
-                                                                    .update({
-                                                                  ...mapToFirestore(
-                                                                    {
-                                                                      'cantidadDisponibles':
-                                                                          FieldValue.increment(
-                                                                              -1),
-                                                                    },
-                                                                  ),
-                                                                });
-
-                                                                context.goNamed(
-                                                                  ReservarUnExcedenteWidget
-                                                                      .routeName,
-                                                                  queryParameters:
-                                                                      {
-                                                                    'reservaRef':
-                                                                        serializeParam(
-                                                                      _model
-                                                                          .reservaCreada
-                                                                          ?.reference,
-                                                                      ParamType
-                                                                          .DocumentReference,
-                                                                    ),
-                                                                  }.withoutNulls,
-                                                                );
-                                                              } else {
-                                                                ScaffoldMessenger.of(
-                                                                        context)
-                                                                    .showSnackBar(
-                                                                  SnackBar(
-                                                                    content:
-                                                                        Text(
-                                                                      'Lo sentimos, este producto ya no tiene unidades disponibles.',
-                                                                      style:
-                                                                          TextStyle(
-                                                                        color: FlutterFlowTheme.of(context)
-                                                                            .primaryText,
+                                                                    await widget
+                                                                        .excedenteRef!
+                                                                        .update({
+                                                                      ...mapToFirestore(
+                                                                        {
+                                                                          'cantidadDisponibles':
+                                                                              FieldValue.increment(-1),
+                                                                        },
                                                                       ),
-                                                                    ),
-                                                                    duration: Duration(
-                                                                        milliseconds:
-                                                                            4000),
-                                                                    backgroundColor:
-                                                                        FlutterFlowTheme.of(context)
-                                                                            .secondary,
-                                                                  ),
-                                                                );
-                                                              }
+                                                                    });
 
-                                                              safeSetState(
-                                                                  () {});
-                                                            },
-                                                            text:
-                                                                'Reservar 1 por: ${consultarDetalledeExcedenteExcedentesRecord.precio.toString()}',
-                                                            options:
-                                                                FFButtonOptions(
-                                                              width: MediaQuery
-                                                                          .sizeOf(
+                                                                    context
+                                                                        .goNamed(
+                                                                      ReservarUnExcedenteWidget
+                                                                          .routeName,
+                                                                      queryParameters:
+                                                                          {
+                                                                        'reservaRef':
+                                                                            serializeParam(
+                                                                          _model
+                                                                              .reservaCreada
+                                                                              ?.reference,
+                                                                          ParamType
+                                                                              .DocumentReference,
+                                                                        ),
+                                                                      }.withoutNulls,
+                                                                    );
+                                                                  } else {
+                                                                    ScaffoldMessenger.of(
+                                                                            context)
+                                                                        .showSnackBar(
+                                                                      SnackBar(
+                                                                        content:
+                                                                            Text(
+                                                                          'Lo sentimos, este producto ya no tiene unidades disponibles.',
+                                                                          style:
+                                                                              TextStyle(
+                                                                            color:
+                                                                                FlutterFlowTheme.of(context).primaryText,
+                                                                          ),
+                                                                        ),
+                                                                        duration:
+                                                                            Duration(milliseconds: 4000),
+                                                                        backgroundColor:
+                                                                            FlutterFlowTheme.of(context).secondary,
+                                                                      ),
+                                                                    );
+                                                                  }
+
+                                                                  safeSetState(
+                                                                      () {});
+                                                                },
+                                                                text:
+                                                                    'Reservar 1 por: ${consultarDetalledeExcedenteExcedentesRecord.precio.toString()}',
+                                                                options:
+                                                                    FFButtonOptions(
+                                                                  width: MediaQuery.sizeOf(
                                                                               context)
-                                                                      .width *
-                                                                  0.7,
-                                                              height: 44.0,
-                                                              padding:
-                                                                  EdgeInsetsDirectional
+                                                                          .width *
+                                                                      0.7,
+                                                                  height: 44.0,
+                                                                  padding: EdgeInsetsDirectional
                                                                       .fromSTEB(
                                                                           0.0,
                                                                           0.0,
                                                                           0.0,
                                                                           0.0),
-                                                              iconPadding:
-                                                                  EdgeInsetsDirectional
+                                                                  iconPadding: EdgeInsetsDirectional
                                                                       .fromSTEB(
                                                                           0.0,
                                                                           0.0,
                                                                           0.0,
                                                                           0.0),
-                                                              color: Color(
-                                                                  0xFF2A7723),
-                                                              textStyle:
-                                                                  FlutterFlowTheme.of(
+                                                                  color: Color(
+                                                                      0xFF2A7723),
+                                                                  textStyle: FlutterFlowTheme.of(
                                                                           context)
                                                                       .titleSmall
                                                                       .override(
@@ -754,24 +736,27 @@ class _ConsultarDetalledeExcedenteWidgetState
                                                                             .titleSmall
                                                                             .fontStyle,
                                                                       ),
-                                                              elevation: 3.0,
-                                                              borderSide:
-                                                                  BorderSide(
-                                                                color: Colors
-                                                                    .transparent,
-                                                                width: 1.0,
+                                                                  elevation:
+                                                                      3.0,
+                                                                  borderSide:
+                                                                      BorderSide(
+                                                                    color: Colors
+                                                                        .transparent,
+                                                                    width: 1.0,
+                                                                  ),
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              12.0),
+                                                                ),
                                                               ),
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          12.0),
                                                             ),
-                                                          ),
+                                                          ],
                                                         ),
                                                       ],
                                                     ),
-                                                  ],
-                                                ),
+                                                  );
+                                                },
                                               ),
                                             ),
                                           ),

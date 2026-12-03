@@ -49,7 +49,7 @@ class _ConsultarReservasRecibidasWidgetState
         stream: queryReservasRecord(
           queryBuilder: (reservasRecord) => reservasRecord.where(
             'estadoReserva',
-            isNotEqualTo: EstadoReserva.Cancelado.serialize(),
+            isEqualTo: EstadoReserva.Pendiente.serialize(),
           ),
         ),
         builder: (context, snapshot) {
@@ -88,40 +88,58 @@ class _ConsultarReservasRecibidasWidgetState
                       ).image,
                     ),
                   ),
-                  child: Stack(
-                    children: [
-                      Column(
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment:
-                            (FFMainAxisAlignment.center).flutterValue,
-                        children: [
-                          Container(
-                            width: 412.1,
-                            height: 726.6,
-                            decoration: BoxDecoration(),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.max,
-                              mainAxisAlignment:
-                                  (FFMainAxisAlignment.start).flutterValue,
-                              children: [
-                                Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment:
-                                      (FFMainAxisAlignment.center).flutterValue,
-                                  crossAxisAlignment:
-                                      (FFCrossAxisAlignment.center)
-                                          .flutterValue,
-                                  textBaseline: TextBaseline.alphabetic,
-                                  children: [
-                                    Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 50.0, 0.0, 0.0),
-                                      child: Text(
-                                        'Reservas Recibidas',
-                                        style: FlutterFlowTheme.of(context)
-                                            .titleMedium
-                                            .override(
-                                              font: GoogleFonts.interTight(
+                  child: Padding(
+                    padding:
+                        EdgeInsetsDirectional.fromSTEB(0.0, 80.0, 0.0, 0.0),
+                    child: Stack(
+                      children: [
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment:
+                              (FFMainAxisAlignment.center).flutterValue,
+                          children: [
+                            Container(
+                              width: 412.1,
+                              height: 726.6,
+                              decoration: BoxDecoration(),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.max,
+                                mainAxisAlignment:
+                                    (FFMainAxisAlignment.start).flutterValue,
+                                children: [
+                                  Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment:
+                                        (FFMainAxisAlignment.center)
+                                            .flutterValue,
+                                    crossAxisAlignment:
+                                        (FFCrossAxisAlignment.center)
+                                            .flutterValue,
+                                    textBaseline: TextBaseline.alphabetic,
+                                    children: [
+                                      Padding(
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            0.0, 50.0, 0.0, 0.0),
+                                        child: Text(
+                                          'Reservas Recibidas',
+                                          style: FlutterFlowTheme.of(context)
+                                              .titleMedium
+                                              .override(
+                                                font: GoogleFonts.interTight(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .titleMedium
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .titleMedium
+                                                          .fontStyle,
+                                                ),
+                                                color: Colors.black,
+                                                fontSize: 25.0,
+                                                letterSpacing: 0.0,
                                                 fontWeight:
                                                     FlutterFlowTheme.of(context)
                                                         .titleMedium
@@ -131,28 +149,20 @@ class _ConsultarReservasRecibidasWidgetState
                                                         .titleMedium
                                                         .fontStyle,
                                               ),
-                                              fontSize: 25.0,
-                                              letterSpacing: 0.0,
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleMedium
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleMedium
-                                                      .fontStyle,
-                                            ),
+                                        ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  children: [
-                                    Expanded(
-                                      child: Align(
-                                        alignment:
-                                            AlignmentDirectional(0.0, 0.0),
+                                    ],
+                                  ),
+                                  Column(
+                                    mainAxisSize: MainAxisSize.max,
+                                    children: [
+                                      Container(
+                                        width:
+                                            MediaQuery.sizeOf(context).width *
+                                                1.0,
+                                        height:
+                                            MediaQuery.sizeOf(context).height *
+                                                0.7,
                                         child: Padding(
                                           padding: EdgeInsets.all(
                                               FlutterFlowTheme.of(context)
@@ -160,16 +170,8 @@ class _ConsultarReservasRecibidasWidgetState
                                                   .spacing
                                                   .sm),
                                           child: StreamBuilder<
-                                              List<ExcedentesRecord>>(
-                                            stream: queryExcedentesRecord(
-                                              queryBuilder:
-                                                  (excedentesRecord) =>
-                                                      excedentesRecord.where(
-                                                'estado',
-                                                isEqualTo:
-                                                    Estado.Activo.serialize(),
-                                              ),
-                                            ),
+                                              List<ReservasRecord>>(
+                                            stream: queryReservasRecord(),
                                             builder: (context, snapshot) {
                                               // Customize what your widget looks like when it's loading.
                                               if (!snapshot.hasData) {
@@ -190,8 +192,8 @@ class _ConsultarReservasRecibidasWidgetState
                                                   ),
                                                 );
                                               }
-                                              List<ExcedentesRecord>
-                                                  listaPublicacionesExcedentesRecordList =
+                                              List<ReservasRecord>
+                                                  listaPublicacionesReservasRecordList =
                                                   snapshot.data!;
 
                                               return ListView.separated(
@@ -199,14 +201,14 @@ class _ConsultarReservasRecibidasWidgetState
                                                 shrinkWrap: true,
                                                 scrollDirection: Axis.vertical,
                                                 itemCount:
-                                                    listaPublicacionesExcedentesRecordList
+                                                    listaPublicacionesReservasRecordList
                                                         .length,
                                                 separatorBuilder: (_, __) =>
                                                     SizedBox(height: 20.0),
                                                 itemBuilder: (context,
                                                     listaPublicacionesIndex) {
-                                                  final listaPublicacionesExcedentesRecord =
-                                                      listaPublicacionesExcedentesRecordList[
+                                                  final listaPublicacionesReservasRecord =
+                                                      listaPublicacionesReservasRecordList[
                                                           listaPublicacionesIndex];
                                                   return InkWell(
                                                     splashColor:
@@ -224,7 +226,7 @@ class _ConsultarReservasRecibidasWidgetState
                                                         queryParameters: {
                                                           'reservaRef':
                                                               serializeParam(
-                                                            stackReservasRecord
+                                                            listaPublicacionesReservasRecord
                                                                 .reference,
                                                             ParamType
                                                                 .DocumentReference,
@@ -276,7 +278,7 @@ class _ConsultarReservasRecibidasWidgetState
                                                                       .alphabetic,
                                                               children: [
                                                                 Text(
-                                                                  stackReservasRecord
+                                                                  listaPublicacionesReservasRecord
                                                                       .nombreProducto,
                                                                   style: FlutterFlowTheme.of(
                                                                           context)
@@ -304,7 +306,7 @@ class _ConsultarReservasRecibidasWidgetState
                                                                       ),
                                                                 ),
                                                                 Text(
-                                                                  'Consumidora: ${stackReservasRecord.consumidorNombre}',
+                                                                  'Consumidora: ${listaPublicacionesReservasRecord.consumidorNombre}',
                                                                   style: FlutterFlowTheme.of(
                                                                           context)
                                                                       .labelMedium
@@ -333,7 +335,7 @@ class _ConsultarReservasRecibidasWidgetState
                                                                 Text(
                                                                   valueOrDefault<
                                                                       String>(
-                                                                    stackReservasRecord
+                                                                    listaPublicacionesReservasRecord
                                                                         .horaLimiteRetiro
                                                                         ?.toString(),
                                                                     '0',
@@ -389,7 +391,7 @@ class _ConsultarReservasRecibidasWidgetState
                                                                     child: Text(
                                                                       valueOrDefault<
                                                                           String>(
-                                                                        stackReservasRecord
+                                                                        listaPublicacionesReservasRecord
                                                                             .estadoReserva
                                                                             ?.name,
                                                                         '0',
@@ -418,53 +420,6 @@ class _ConsultarReservasRecibidasWidgetState
                                                                     ),
                                                                   ),
                                                                 ),
-                                                                Container(
-                                                                  width: 257.7,
-                                                                  height: 38.9,
-                                                                  decoration:
-                                                                      BoxDecoration(
-                                                                    color: Color(
-                                                                        0xFFCEFCCE),
-                                                                    borderRadius:
-                                                                        BorderRadius.circular(
-                                                                            8.0),
-                                                                    border:
-                                                                        Border
-                                                                            .all(
-                                                                      color: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .secondaryText,
-                                                                    ),
-                                                                  ),
-                                                                  child: Align(
-                                                                    alignment:
-                                                                        AlignmentDirectional(
-                                                                            0.0,
-                                                                            0.0),
-                                                                    child: Text(
-                                                                      'Estado: Listo para retirar',
-                                                                      textAlign:
-                                                                          TextAlign
-                                                                              .center,
-                                                                      style: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .bodyLarge
-                                                                          .override(
-                                                                            font:
-                                                                                GoogleFonts.inter(
-                                                                              fontWeight: FontWeight.w600,
-                                                                              fontStyle: FlutterFlowTheme.of(context).bodyLarge.fontStyle,
-                                                                            ),
-                                                                            letterSpacing:
-                                                                                0.0,
-                                                                            fontWeight:
-                                                                                FontWeight.w600,
-                                                                            fontStyle:
-                                                                                FlutterFlowTheme.of(context).bodyLarge.fontStyle,
-                                                                          ),
-                                                                    ),
-                                                                  ),
-                                                                ),
                                                               ].divide(SizedBox(
                                                                   height:
                                                                       10.0)),
@@ -481,30 +436,30 @@ class _ConsultarReservasRecibidasWidgetState
                                           ),
                                         ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                              ],
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                      FlutterFlowIconButton(
-                        borderColor: Colors.transparent,
-                        borderRadius: 30.0,
-                        borderWidth: 1.0,
-                        buttonSize: 60.0,
-                        icon: Icon(
-                          Icons.arrow_back_rounded,
-                          color: FlutterFlowTheme.of(context).success,
-                          size: 30.0,
+                          ],
                         ),
-                        onPressed: () async {
-                          context
-                              .pushNamed(MenuVistasComerciosWidget.routeName);
-                        },
-                      ),
-                    ],
+                        FlutterFlowIconButton(
+                          borderColor: Colors.transparent,
+                          borderRadius: 30.0,
+                          borderWidth: 1.0,
+                          buttonSize: 60.0,
+                          icon: Icon(
+                            Icons.arrow_back_rounded,
+                            color: FlutterFlowTheme.of(context).success,
+                            size: 30.0,
+                          ),
+                          onPressed: () async {
+                            context
+                                .pushNamed(MenuVistasComerciosWidget.routeName);
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 );
               }),
