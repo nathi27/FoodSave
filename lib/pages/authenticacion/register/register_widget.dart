@@ -1278,9 +1278,16 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                                 ));
 
                                             context.goNamedAuth(
-                                                ConsultarPublicacionesActivasWidget
-                                                    .routeName,
-                                                context.mounted);
+                                              ConsultarPublicacionesActivasWidget
+                                                  .routeName,
+                                              context.mounted,
+                                              queryParameters: {
+                                                'modoEdicion': serializeParam(
+                                                  false,
+                                                  ParamType.bool,
+                                                ),
+                                              }.withoutNulls,
+                                            );
                                           } else {
                                             await ConsumidoresRecord.collection
                                                 .doc()
