@@ -1593,7 +1593,7 @@ class _ModificarPublicacionWidgetState extends State<ModificarPublicacionWidget>
                             buttonSize: 60.0,
                             icon: Icon(
                               Icons.arrow_back_rounded,
-                              color: FlutterFlowTheme.of(context).success,
+                              color: FlutterFlowTheme.of(context).primaryText,
                               size: 30.0,
                             ),
                             onPressed: () async {
