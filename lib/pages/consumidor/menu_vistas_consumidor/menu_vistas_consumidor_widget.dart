@@ -3,9 +3,12 @@ import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+
 import 'menu_vistas_consumidor_model.dart';
 export 'menu_vistas_consumidor_model.dart';
 
@@ -50,7 +53,7 @@ class _MenuVistasConsumidorWidgetState
         key: scaffoldKey,
         backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
         body: Container(
-          width: MediaQuery.sizeOf(context).width * 1.0,
+          width: MediaQuery.sizeOf(context).width,
           decoration: BoxDecoration(
             color: FlutterFlowTheme.of(context).secondaryBackground,
             image: DecorationImage(
@@ -70,8 +73,8 @@ class _MenuVistasConsumidorWidgetState
                 padding: EdgeInsets.all(
                     FlutterFlowTheme.of(context).designToken.spacing.sm),
                 child: Container(
-                  width: MediaQuery.sizeOf(context).width * 1.0,
-                  height: MediaQuery.sizeOf(context).height * 1.0,
+                  width: MediaQuery.sizeOf(context).width,
+                  height: MediaQuery.sizeOf(context).height,
                   decoration: BoxDecoration(),
                   child: InkWell(
                     splashColor: Colors.transparent,
@@ -92,7 +95,7 @@ class _MenuVistasConsumidorWidgetState
                           (FFMainAxisAlignment.center).flutterValue,
                       children: [
                         Align(
-                          alignment: AlignmentDirectional(0.0, 0.0),
+                          alignment: AlignmentDirectional(0, 0),
                           child: ListView(
                             padding: EdgeInsets.zero,
                             shrinkWrap: true,
@@ -143,9 +146,9 @@ class _MenuVistasConsumidorWidgetState
                                     dense: false,
                                     contentPadding:
                                         EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 12.0, 0.0),
+                                            12, 0, 12, 0),
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(16.0),
+                                      borderRadius: BorderRadius.circular(16),
                                     ),
                                   ),
                                 ),
@@ -195,9 +198,9 @@ class _MenuVistasConsumidorWidgetState
                                     dense: false,
                                     contentPadding:
                                         EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 12.0, 0.0),
+                                            12, 0, 12, 0),
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(16.0),
+                                      borderRadius: BorderRadius.circular(16),
                                     ),
                                   ),
                                 ),
@@ -247,9 +250,9 @@ class _MenuVistasConsumidorWidgetState
                                     dense: false,
                                     contentPadding:
                                         EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 12.0, 0.0),
+                                            12, 0, 12, 0),
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(16.0),
+                                      borderRadius: BorderRadius.circular(16),
                                     ),
                                   ),
                                 ),
@@ -299,19 +302,18 @@ class _MenuVistasConsumidorWidgetState
                                     dense: false,
                                     contentPadding:
                                         EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 12.0, 0.0),
+                                            12, 0, 12, 0),
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(16.0),
+                                      borderRadius: BorderRadius.circular(16),
                                     ),
                                   ),
                                 ),
                               ),
-                            ].divide(SizedBox(height: 15.0)),
+                            ].divide(SizedBox(height: 15)),
                           ),
                         ),
                         Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 10.0, 0.0, 0.0),
+                          padding: EdgeInsetsDirectional.fromSTEB(0, 10, 0, 0),
                           child: FFButtonWidget(
                             onPressed: () async {
                               GoRouter.of(context).prepareAuthEvent();
@@ -323,12 +325,12 @@ class _MenuVistasConsumidorWidgetState
                             },
                             text: 'Cerrar sesión',
                             options: FFButtonOptions(
-                              width: 130.0,
-                              height: 50.0,
-                              padding: EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 0.0, 0.0, 0.0),
-                              iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                  0.0, 0.0, 0.0, 0.0),
+                              width: 130,
+                              height: 50,
+                              padding:
+                                  EdgeInsetsDirectional.fromSTEB(0, 0, 0, 0),
+                              iconPadding:
+                                  EdgeInsetsDirectional.fromSTEB(0, 0, 0, 0),
                               color: FlutterFlowTheme.of(context)
                                   .secondaryBackground,
                               textStyle: FlutterFlowTheme.of(context)
@@ -348,16 +350,16 @@ class _MenuVistasConsumidorWidgetState
                                         .titleSmall
                                         .fontStyle,
                                   ),
-                              elevation: 0.0,
+                              elevation: 0,
                               borderSide: BorderSide(
                                 color: FlutterFlowTheme.of(context).alternate,
-                                width: 2.0,
+                                width: 2,
                               ),
-                              borderRadius: BorderRadius.circular(12.0),
+                              borderRadius: BorderRadius.circular(12),
                             ),
                           ),
                         ),
-                      ],
+                      ].divide(SizedBox(height: 10)),
                     ),
                   ),
                 ),
