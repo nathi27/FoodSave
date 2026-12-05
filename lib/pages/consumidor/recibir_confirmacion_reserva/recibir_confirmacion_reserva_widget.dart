@@ -1,4 +1,6 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -204,7 +206,7 @@ class _RecibirConfirmacionReservaWidgetState
                                                       .secondaryBackground,
                                                 ),
                                                 child: Text(
-                                                  '¡Reserva Confirmada!',
+                                                  'Notificaciones de reservas',
                                                   textAlign: TextAlign.center,
                                                   style: FlutterFlowTheme.of(
                                                           context)
@@ -240,23 +242,21 @@ class _RecibirConfirmacionReservaWidgetState
                                                       .secondaryBackground,
                                                 ),
                                                 child: Text(
-                                                  'Has recibido una nueva notificación de Avance FoodSave',
+                                                  'Consulte las confirmaciones y cancelaciones de sus reservas.',
                                                   textAlign: TextAlign.center,
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .bodyMedium
                                                       .override(
-                                                        font: GoogleFonts.inter(
+                                                        font: GoogleFonts
+                                                            .notoSerif(
                                                           fontWeight:
                                                               FlutterFlowTheme.of(
                                                                       context)
                                                                   .bodyMedium
                                                                   .fontWeight,
                                                           fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
+                                                              FontStyle.italic,
                                                         ),
                                                         letterSpacing: 0.0,
                                                         fontWeight:
@@ -265,10 +265,7 @@ class _RecibirConfirmacionReservaWidgetState
                                                                 .bodyMedium
                                                                 .fontWeight,
                                                         fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontStyle,
+                                                            FontStyle.italic,
                                                         lineHeight: 1.4,
                                                       ),
                                                 ),
@@ -303,7 +300,29 @@ class _RecibirConfirmacionReservaWidgetState
                                           ),
                                     ),
                                     StreamBuilder<List<NotificacionesRecord>>(
-                                      stream: queryNotificacionesRecord(),
+                                      stream: queryNotificacionesRecord(
+                                        queryBuilder: (notificacionesRecord) =>
+                                            notificacionesRecord
+                                                .where(
+                                                  'destinatarioRef',
+                                                  isEqualTo:
+                                                      currentUserReference,
+                                                )
+                                                .whereIn(
+                                                    'tipoNotificacion',
+                                                    TipoNotificacion.values
+                                                        .where((e) =>
+                                                            (e ==
+                                                                TipoNotificacion
+                                                                    .confirmacionReserva) ||
+                                                            (e ==
+                                                                TipoNotificacion
+                                                                    .cancelacionReserva))
+                                                        .toList()
+                                                        .map((e) =>
+                                                            e.serialize())
+                                                        .toList()),
+                                      ),
                                       builder: (context, snapshot) {
                                         // Customize what your widget looks like when it's loading.
                                         if (!snapshot.hasData) {
@@ -374,7 +393,7 @@ class _RecibirConfirmacionReservaWidgetState
                                                     width: MediaQuery.sizeOf(
                                                                 context)
                                                             .width *
-                                                        1.0,
+                                                        1.048,
                                                     decoration: BoxDecoration(
                                                       color:
                                                           FlutterFlowTheme.of(
@@ -462,114 +481,122 @@ class _RecibirConfirmacionReservaWidgetState
                                                               ),
                                                             ],
                                                           ),
-                                                          Column(
-                                                            mainAxisSize:
-                                                                MainAxisSize
-                                                                    .min,
-                                                            mainAxisAlignment:
-                                                                (FFMainAxisAlignment
-                                                                        .center)
-                                                                    .flutterValue,
-                                                            children: [
-                                                              Container(
-                                                                width: MediaQuery.sizeOf(
+                                                          Expanded(
+                                                            child: Column(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .max,
+                                                              mainAxisAlignment:
+                                                                  (FFMainAxisAlignment
+                                                                          .center)
+                                                                      .flutterValue,
+                                                              children: [
+                                                                Container(
+                                                                  width: MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width *
+                                                                      0.5,
+                                                                  decoration:
+                                                                      BoxDecoration(
+                                                                    color: FlutterFlowTheme.of(
                                                                             context)
-                                                                        .width *
-                                                                    0.5,
-                                                                decoration:
-                                                                    BoxDecoration(
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .secondaryBackground,
-                                                                ),
-                                                                child: Padding(
-                                                                  padding:
-                                                                      EdgeInsets
-                                                                          .all(
-                                                                              2.0),
-                                                                  child: Column(
-                                                                    mainAxisSize:
-                                                                        MainAxisSize
-                                                                            .min,
-                                                                    mainAxisAlignment:
-                                                                        (FFMainAxisAlignment.center)
-                                                                            .flutterValue,
-                                                                    crossAxisAlignment:
-                                                                        (FFCrossAxisAlignment.center)
-                                                                            .flutterValue,
-                                                                    textBaseline:
-                                                                        TextBaseline
-                                                                            .alphabetic,
-                                                                    children: [
-                                                                      Text(
-                                                                        listViewNotificacionesRecord
-                                                                            .titulo,
-                                                                        textAlign:
-                                                                            TextAlign.start,
-                                                                        style: FlutterFlowTheme.of(context)
-                                                                            .bodyMedium
-                                                                            .override(
-                                                                              font: GoogleFonts.oswald(
+                                                                        .secondaryBackground,
+                                                                  ),
+                                                                  child:
+                                                                      Padding(
+                                                                    padding:
+                                                                        EdgeInsets.all(
+                                                                            2.0),
+                                                                    child:
+                                                                        Column(
+                                                                      mainAxisSize:
+                                                                          MainAxisSize
+                                                                              .max,
+                                                                      mainAxisAlignment:
+                                                                          (FFMainAxisAlignment.center)
+                                                                              .flutterValue,
+                                                                      crossAxisAlignment:
+                                                                          (FFCrossAxisAlignment.center)
+                                                                              .flutterValue,
+                                                                      textBaseline:
+                                                                          TextBaseline
+                                                                              .alphabetic,
+                                                                      children: [
+                                                                        Text(
+                                                                          listViewNotificacionesRecord
+                                                                              .titulo,
+                                                                          textAlign:
+                                                                              TextAlign.start,
+                                                                          style: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .override(
+                                                                                font: GoogleFonts.oswald(
+                                                                                  fontWeight: FontWeight.w600,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                ),
+                                                                                fontSize: 17.0,
+                                                                                letterSpacing: 0.0,
                                                                                 fontWeight: FontWeight.w600,
                                                                                 fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                               ),
-                                                                              fontSize: 17.0,
-                                                                              letterSpacing: 0.0,
-                                                                              fontWeight: FontWeight.w600,
-                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                        ),
+                                                                        Row(
+                                                                          mainAxisSize:
+                                                                              MainAxisSize.max,
+                                                                          mainAxisAlignment:
+                                                                              (FFMainAxisAlignment.center).flutterValue,
+                                                                          children: [
+                                                                            Expanded(
+                                                                              child: Align(
+                                                                                alignment: AlignmentDirectional(0.0, 0.0),
+                                                                                child: Text(
+                                                                                  listViewNotificacionesRecord.mensaje,
+                                                                                  textAlign: TextAlign.center,
+                                                                                  maxLines: 3,
+                                                                                  style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                        font: GoogleFonts.notoSerif(
+                                                                                          fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                          fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                        ),
+                                                                                        fontSize: 11.0,
+                                                                                        letterSpacing: 0.0,
+                                                                                        fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                        fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                      ),
+                                                                                ),
+                                                                              ),
                                                                             ),
-                                                                      ),
-                                                                      Row(
-                                                                        mainAxisSize:
-                                                                            MainAxisSize.max,
-                                                                        mainAxisAlignment:
-                                                                            (FFMainAxisAlignment.center).flutterValue,
-                                                                        children: [
-                                                                          Text(
-                                                                            listViewNotificacionesRecord.mensaje,
-                                                                            maxLines:
-                                                                                3,
-                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                  font: GoogleFonts.inter(
+                                                                          ],
+                                                                        ),
+                                                                        Row(
+                                                                          mainAxisSize:
+                                                                              MainAxisSize.max,
+                                                                          mainAxisAlignment:
+                                                                              (FFMainAxisAlignment.center).flutterValue,
+                                                                          children: [
+                                                                            Text(
+                                                                              valueOrDefault<String>(
+                                                                                listViewNotificacionesRecord.createdAt?.secondsSinceEpoch.toString(),
+                                                                                '0',
+                                                                              ),
+                                                                              style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                    font: GoogleFonts.inter(
+                                                                                      fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                                      fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                                    ),
+                                                                                    letterSpacing: 0.0,
                                                                                     fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
                                                                                     fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                                   ),
-                                                                                  fontSize: 12.0,
-                                                                                  letterSpacing: 0.0,
-                                                                                  fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                ),
-                                                                          ),
-                                                                        ],
-                                                                      ),
-                                                                      Row(
-                                                                        mainAxisSize:
-                                                                            MainAxisSize.max,
-                                                                        mainAxisAlignment:
-                                                                            (FFMainAxisAlignment.center).flutterValue,
-                                                                        children: [
-                                                                          Text(
-                                                                            valueOrDefault<String>(
-                                                                              listViewNotificacionesRecord.createdAt?.secondsSinceEpoch.toString(),
-                                                                              '0',
                                                                             ),
-                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                  font: GoogleFonts.inter(
-                                                                                    fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                    fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                  ),
-                                                                                  letterSpacing: 0.0,
-                                                                                  fontWeight: FlutterFlowTheme.of(context).bodyMedium.fontWeight,
-                                                                                  fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                                ),
-                                                                          ),
-                                                                        ],
-                                                                      ),
-                                                                    ],
+                                                                          ],
+                                                                        ),
+                                                                      ],
+                                                                    ),
                                                                   ),
                                                                 ),
-                                                              ),
-                                                            ],
+                                                              ],
+                                                            ),
                                                           ),
                                                         ],
                                                       ),

@@ -179,9 +179,8 @@ class _ConsultaryCancelarMisReservasWidgetState
                                 stream: queryReservasRecord(
                                   queryBuilder: (reservasRecord) =>
                                       reservasRecord.where(
-                                    'estadoReserva',
-                                    isEqualTo:
-                                        EstadoReserva.Pendiente.serialize(),
+                                    'consumidorRef',
+                                    isEqualTo: currentUserReference,
                                   ),
                                 ),
                                 builder: (context, snapshot) {
@@ -428,38 +427,136 @@ class _ConsultaryCancelarMisReservasWidgetState
                                                                     .fontStyle,
                                                               ),
                                                         ),
-                                                        FFButtonWidget(
-                                                          onPressed: () {
-                                                            print(
-                                                                'Button pressed ...');
-                                                          },
-                                                          text:
-                                                              'Cancelar Reserva',
-                                                          options:
-                                                              FFButtonOptions(
-                                                            height: 40.0,
-                                                            padding:
-                                                                EdgeInsetsDirectional
-                                                                    .fromSTEB(
-                                                                        16.0,
-                                                                        0.0,
-                                                                        16.0,
-                                                                        0.0),
-                                                            iconPadding:
-                                                                EdgeInsetsDirectional
-                                                                    .fromSTEB(
-                                                                        0.0,
-                                                                        0.0,
-                                                                        0.0,
-                                                                        0.0),
-                                                            color: Colors.white,
-                                                            textStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .titleSmall
-                                                                    .override(
-                                                                      font: GoogleFonts
-                                                                          .interTight(
+                                                        if (listViewReservasRecord
+                                                                .estadoReserva ==
+                                                            EstadoReserva
+                                                                .Pendiente)
+                                                          FFButtonWidget(
+                                                            onPressed:
+                                                                () async {
+                                                              final firestoreBatch =
+                                                                  FirebaseFirestore
+                                                                      .instance
+                                                                      .batch();
+                                                              try {
+                                                                var confirmDialogResponse =
+                                                                    await showDialog<
+                                                                            bool>(
+                                                                          context:
+                                                                              context,
+                                                                          builder:
+                                                                              (alertDialogContext) {
+                                                                            return AlertDialog(
+                                                                              title: Text('Cancelar reserva'),
+                                                                              content: Text('¿Está seguro de que desea cancelar esta reserva?'),
+                                                                              actions: [
+                                                                                TextButton(
+                                                                                  onPressed: () => Navigator.pop(alertDialogContext, false),
+                                                                                  child: Text('No,regresar'),
+                                                                                ),
+                                                                                TextButton(
+                                                                                  onPressed: () => Navigator.pop(alertDialogContext, true),
+                                                                                  child: Text('Sí,cancelar'),
+                                                                                ),
+                                                                              ],
+                                                                            );
+                                                                          },
+                                                                        ) ??
+                                                                        false;
+                                                                if (confirmDialogResponse) {
+                                                                  if (listViewReservasRecord
+                                                                          .estadoReserva ==
+                                                                      EstadoReserva
+                                                                          .Pendiente) {
+                                                                    firestoreBatch
+                                                                        .update(
+                                                                            listViewReservasRecord.reference,
+                                                                            createReservasRecordData(
+                                                                              estadoReserva: EstadoReserva.Cancelado,
+                                                                              updatedAt: getCurrentTimestamp,
+                                                                            ));
+
+                                                                    firestoreBatch
+                                                                        .update(
+                                                                            listViewReservasRecord.excedenteRef!,
+                                                                            {
+                                                                          ...createExcedentesRecordData(
+                                                                            updatedAt:
+                                                                                getCurrentTimestamp,
+                                                                          ),
+                                                                          ...mapToFirestore(
+                                                                            {
+                                                                              'cantidadDisponibles': FieldValue.increment(listViewReservasRecord.cantidad),
+                                                                            },
+                                                                          ),
+                                                                        });
+
+                                                                    firestoreBatch.set(
+                                                                        NotificacionesRecord.collection.doc(),
+                                                                        createNotificacionesRecordData(
+                                                                          destinatarioRef:
+                                                                              listViewReservasRecord.consumidorRef,
+                                                                          tipoNotificacion:
+                                                                              TipoNotificacion.cancelacionReserva,
+                                                                          titulo:
+                                                                              'Reserva cancelada',
+                                                                          mensaje:
+                                                                              'Su reserva ha sido cancelada correctamente',
+                                                                          reservaRef:
+                                                                              listViewReservasRecord.reference,
+                                                                          excendenteRef:
+                                                                              listViewReservasRecord.excedenteRef,
+                                                                          leida:
+                                                                              false,
+                                                                          createdAt:
+                                                                              getCurrentTimestamp,
+                                                                        ));
+                                                                  }
+                                                                }
+                                                              } finally {
+                                                                await firestoreBatch
+                                                                    .commit();
+                                                              }
+                                                            },
+                                                            text:
+                                                                'Cancelar Reserva',
+                                                            options:
+                                                                FFButtonOptions(
+                                                              height: 40.0,
+                                                              padding:
+                                                                  EdgeInsetsDirectional
+                                                                      .fromSTEB(
+                                                                          16.0,
+                                                                          0.0,
+                                                                          16.0,
+                                                                          0.0),
+                                                              iconPadding:
+                                                                  EdgeInsetsDirectional
+                                                                      .fromSTEB(
+                                                                          0.0,
+                                                                          0.0,
+                                                                          0.0,
+                                                                          0.0),
+                                                              color:
+                                                                  Colors.white,
+                                                              textStyle:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .override(
+                                                                        font: GoogleFonts
+                                                                            .interTight(
+                                                                          fontWeight: FlutterFlowTheme.of(context)
+                                                                              .titleSmall
+                                                                              .fontWeight,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .titleSmall
+                                                                              .fontStyle,
+                                                                        ),
+                                                                        color: Color(
+                                                                            0xE2059787),
+                                                                        letterSpacing:
+                                                                            0.0,
                                                                         fontWeight: FlutterFlowTheme.of(context)
                                                                             .titleSmall
                                                                             .fontWeight,
@@ -467,32 +564,19 @@ class _ConsultaryCancelarMisReservasWidgetState
                                                                             .titleSmall
                                                                             .fontStyle,
                                                                       ),
-                                                                      color: Color(
-                                                                          0xE2059787),
-                                                                      letterSpacing:
-                                                                          0.0,
-                                                                      fontWeight: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .titleSmall
-                                                                          .fontWeight,
-                                                                      fontStyle: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .titleSmall
-                                                                          .fontStyle,
-                                                                    ),
-                                                            elevation: 0.0,
-                                                            borderSide:
-                                                                BorderSide(
-                                                              color: Color(
-                                                                  0xE2059787),
-                                                              width: 2.0,
+                                                              elevation: 0.0,
+                                                              borderSide:
+                                                                  BorderSide(
+                                                                color: Color(
+                                                                    0xE2059787),
+                                                                width: 2.0,
+                                                              ),
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          8.0),
                                                             ),
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        8.0),
                                                           ),
-                                                        ),
                                                       ].divide(SizedBox(
                                                           height: 5.0)),
                                                     ),
