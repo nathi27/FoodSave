@@ -28,6 +28,7 @@ enum TipoNotificacion {
   confirmacionReserva,
   recordatorioRetiro,
   nuevaReserva,
+  cancelacionReserva,
 }
 
 extension FFEnumExtensions<T extends Enum> on T {
