@@ -1,13 +1,18 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
+import 'package:provider/provider.dart';
+
 import 'recibir_aviso_de_nueva_reserva_model.dart';
 export 'recibir_aviso_de_nueva_reserva_model.dart';
 
@@ -66,8 +71,7 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Padding(
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
+                    padding: EdgeInsetsDirectional.fromSTEB(24, 16, 24, 16),
                     child: Container(
                       child: Row(
                         mainAxisSize: MainAxisSize.max,
@@ -80,14 +84,14 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               FlutterFlowIconButton(
-                                borderRadius: 8.0,
-                                buttonSize: 40.0,
+                                borderRadius: 8,
+                                buttonSize: 40,
                                 fillColor: Colors.transparent,
                                 icon: Icon(
                                   Icons.arrow_back_rounded,
                                   color:
                                       FlutterFlowTheme.of(context).primaryText,
-                                  size: 24.0,
+                                  size: 24,
                                 ),
                                 onPressed: () async {
                                   context.pushNamed(
@@ -113,14 +117,14 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                       lineHeight: 1.4,
                                     ),
                               ),
-                            ].divide(SizedBox(width: 16.0)),
+                            ].divide(SizedBox(width: 16)),
                           ),
                         ],
                       ),
                     ),
                   ),
                   Container(
-                    height: 1.0,
+                    height: 1,
                     decoration: BoxDecoration(
                       color: FlutterFlowTheme.of(context).alternate,
                       shape: BoxShape.rectangle,
@@ -139,7 +143,7 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Padding(
-                      padding: EdgeInsets.all(24.0),
+                      padding: EdgeInsets.all(24),
                       child: Container(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -149,14 +153,14 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                             Container(
                               decoration: BoxDecoration(
                                 color: Color(0x0D4B39EF),
-                                borderRadius: BorderRadius.circular(24.0),
+                                borderRadius: BorderRadius.circular(24),
                                 shape: BoxShape.rectangle,
                               ),
                               child: Padding(
-                                padding: EdgeInsets.all(32.0),
+                                padding: EdgeInsets.all(32),
                                 child: Container(
                                   child: Container(
-                                    alignment: AlignmentDirectional(0.0, 0.0),
+                                    alignment: AlignmentDirectional(0, 0),
                                     child: Column(
                                       mainAxisSize: MainAxisSize.min,
                                       mainAxisAlignment:
@@ -166,8 +170,8 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                       children: [
                                         Lottie.network(
                                           'https://dimg.dreamflow.cloud/v1/lottie/clock+ringing+animation',
-                                          width: 100.0,
-                                          height: 120.0,
+                                          width: 100,
+                                          height: 120,
                                           fit: BoxFit.contain,
                                           animate: true,
                                         ),
@@ -236,7 +240,7 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                                 lineHeight: 1.4,
                                               ),
                                         ),
-                                      ].divide(SizedBox(height: 5.0)),
+                                      ].divide(SizedBox(height: 5)),
                                     ),
                                   ),
                                 ),
@@ -265,353 +269,92 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                             ),
                             Expanded(
                               child: Container(
-                                width: MediaQuery.sizeOf(context).width * 1.0,
+                                width: MediaQuery.sizeOf(context).width,
                                 height: MediaQuery.sizeOf(context).height * 0.5,
                                 decoration: BoxDecoration(
                                   color: FlutterFlowTheme.of(context)
                                       .secondaryBackground,
-                                  borderRadius: BorderRadius.circular(10.0),
+                                  borderRadius: BorderRadius.circular(10),
                                 ),
-                                child: StreamBuilder<List<ReservasRecord>>(
-                                  stream: queryReservasRecord(),
-                                  builder: (context, snapshot) {
-                                    // Customize what your widget looks like when it's loading.
-                                    if (!snapshot.hasData) {
-                                      return Center(
-                                        child: SizedBox(
-                                          width: 50.0,
-                                          height: 50.0,
-                                          child: CircularProgressIndicator(
-                                            valueColor:
-                                                AlwaysStoppedAnimation<Color>(
-                                              FlutterFlowTheme.of(context)
-                                                  .primary,
+                                child: AuthUserStreamWidget(
+                                  builder: (context) =>
+                                      StreamBuilder<List<ReservasRecord>>(
+                                    stream: queryReservasRecord(
+                                      queryBuilder: (reservasRecord) =>
+                                          reservasRecord.where(
+                                        'comercioNombre',
+                                        isEqualTo: currentUserDisplayName,
+                                      ),
+                                    ),
+                                    builder: (context, snapshot) {
+                                      // Customize what your widget looks like when it's loading.
+                                      if (!snapshot.hasData) {
+                                        return Center(
+                                          child: SizedBox(
+                                            width: 50,
+                                            height: 50,
+                                            child: CircularProgressIndicator(
+                                              valueColor:
+                                                  AlwaysStoppedAnimation<Color>(
+                                                FlutterFlowTheme.of(context)
+                                                    .primary,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      );
-                                    }
-                                    List<ReservasRecord>
-                                        listViewReservasRecordList =
-                                        snapshot.data!;
+                                        );
+                                      }
+                                      List<ReservasRecord>
+                                          listViewReservasRecordList =
+                                          snapshot.data!;
 
-                                    return ListView.builder(
-                                      padding: EdgeInsets.zero,
-                                      shrinkWrap: true,
-                                      scrollDirection: Axis.vertical,
-                                      itemCount:
-                                          listViewReservasRecordList.length,
-                                      itemBuilder: (context, listViewIndex) {
-                                        final listViewReservasRecord =
-                                            listViewReservasRecordList[
-                                                listViewIndex];
-                                        return StreamBuilder<ExcedentesRecord>(
-                                          stream: ExcedentesRecord.getDocument(
-                                              listViewReservasRecord
-                                                  .excedenteRef!),
-                                          builder: (context, snapshot) {
-                                            // Customize what your widget looks like when it's loading.
-                                            if (!snapshot.hasData) {
-                                              return Center(
-                                                child: SizedBox(
-                                                  width: 50.0,
-                                                  height: 50.0,
-                                                  child:
-                                                      CircularProgressIndicator(
-                                                    valueColor:
-                                                        AlwaysStoppedAnimation<
-                                                            Color>(
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .primary,
+                                      return ListView.builder(
+                                        padding: EdgeInsets.zero,
+                                        shrinkWrap: true,
+                                        scrollDirection: Axis.vertical,
+                                        itemCount:
+                                            listViewReservasRecordList.length,
+                                        itemBuilder: (context, listViewIndex) {
+                                          final listViewReservasRecord =
+                                              listViewReservasRecordList[
+                                                  listViewIndex];
+                                          return StreamBuilder<
+                                              ExcedentesRecord>(
+                                            stream:
+                                                ExcedentesRecord.getDocument(
+                                                    listViewReservasRecord
+                                                        .excedenteRef!),
+                                            builder: (context, snapshot) {
+                                              // Customize what your widget looks like when it's loading.
+                                              if (!snapshot.hasData) {
+                                                return Center(
+                                                  child: SizedBox(
+                                                    width: 50,
+                                                    height: 50,
+                                                    child:
+                                                        CircularProgressIndicator(
+                                                      valueColor:
+                                                          AlwaysStoppedAnimation<
+                                                              Color>(
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .primary,
+                                                      ),
                                                     ),
                                                   ),
-                                                ),
-                                              );
-                                            }
+                                                );
+                                              }
 
-                                            final columnExcedentesRecord =
-                                                snapshot.data!;
+                                              final columnExcedentesRecord =
+                                                  snapshot.data!;
 
-                                            return Column(
-                                              mainAxisSize: MainAxisSize.max,
-                                              children: [
-                                                Row(
-                                                  mainAxisSize:
-                                                      MainAxisSize.max,
-                                                  children: [
-                                                    Expanded(
-                                                      child: Column(
-                                                        mainAxisSize:
-                                                            MainAxisSize.max,
-                                                        mainAxisAlignment:
-                                                            (FFMainAxisAlignment
-                                                                    .center)
-                                                                .flutterValue,
-                                                        crossAxisAlignment:
-                                                            (FFCrossAxisAlignment
-                                                                    .center)
-                                                                .flutterValue,
-                                                        textBaseline:
-                                                            TextBaseline
-                                                                .alphabetic,
-                                                        children: [
-                                                          Expanded(
-                                                            child: Padding(
-                                                              padding:
-                                                                  EdgeInsetsDirectional
-                                                                      .fromSTEB(
-                                                                          0.0,
-                                                                          10.0,
-                                                                          0.0,
-                                                                          0.0),
-                                                              child: ClipRRect(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            8.0),
-                                                                child: Image
-                                                                    .network(
-                                                                  columnExcedentesRecord
-                                                                      .fotoURL,
-                                                                  width: 80.0,
-                                                                  height: 80.0,
-                                                                  fit: BoxFit
-                                                                      .cover,
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                    Flexible(
-                                                      child:
-                                                          SingleChildScrollView(
-                                                        child: Column(
-                                                          mainAxisSize:
-                                                              MainAxisSize.max,
-                                                          mainAxisAlignment:
-                                                              (FFMainAxisAlignment
-                                                                      .start)
-                                                                  .flutterValue,
-                                                          children: [
-                                                            Expanded(
-                                                              child: Row(
-                                                                mainAxisSize:
-                                                                    MainAxisSize
-                                                                        .max,
-                                                                mainAxisAlignment:
-                                                                    (FFMainAxisAlignment
-                                                                            .start)
-                                                                        .flutterValue,
-                                                                crossAxisAlignment:
-                                                                    (FFCrossAxisAlignment
-                                                                            .start)
-                                                                        .flutterValue,
-                                                                textBaseline:
-                                                                    TextBaseline
-                                                                        .alphabetic,
-                                                                children: [
-                                                                  Text(
-                                                                    listViewReservasRecord
-                                                                        .consumidorNombre,
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .center,
-                                                                    style: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .override(
-                                                                          font:
-                                                                              GoogleFonts.inter(
-                                                                            fontWeight:
-                                                                                FontWeight.w600,
-                                                                            fontStyle:
-                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                          ),
-                                                                          fontSize:
-                                                                              15.0,
-                                                                          letterSpacing:
-                                                                              0.0,
-                                                                          fontWeight:
-                                                                              FontWeight.w600,
-                                                                          fontStyle: FlutterFlowTheme.of(context)
-                                                                              .bodyMedium
-                                                                              .fontStyle,
-                                                                        ),
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                            Expanded(
-                                                              child: Row(
-                                                                mainAxisSize:
-                                                                    MainAxisSize
-                                                                        .max,
-                                                                mainAxisAlignment:
-                                                                    (FFMainAxisAlignment
-                                                                            .start)
-                                                                        .flutterValue,
-                                                                children: [
-                                                                  Text(
-                                                                    columnExcedentesRecord
-                                                                        .nombre,
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .center,
-                                                                    style: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .override(
-                                                                          font:
-                                                                              GoogleFonts.inter(
-                                                                            fontWeight:
-                                                                                FontWeight.w200,
-                                                                            fontStyle:
-                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                          ),
-                                                                          fontSize:
-                                                                              12.0,
-                                                                          letterSpacing:
-                                                                              0.0,
-                                                                          fontWeight:
-                                                                              FontWeight.w200,
-                                                                          fontStyle: FlutterFlowTheme.of(context)
-                                                                              .bodyMedium
-                                                                              .fontStyle,
-                                                                        ),
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                                Divider(
-                                                  thickness: 2.0,
-                                                  indent: 20.0,
-                                                  endIndent: 20.0,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .alternate,
-                                                ),
-                                                Row(
-                                                  mainAxisSize:
-                                                      MainAxisSize.max,
-                                                  children: [
-                                                    Expanded(
-                                                      child: Padding(
-                                                        padding:
-                                                            EdgeInsetsDirectional
-                                                                .fromSTEB(
-                                                                    0.0,
-                                                                    5.0,
-                                                                    0.0,
-                                                                    0.0),
-                                                        child: Column(
-                                                          mainAxisSize:
-                                                              MainAxisSize.max,
-                                                          children: [
-                                                            Padding(
-                                                              padding:
-                                                                  EdgeInsetsDirectional
-                                                                      .fromSTEB(
-                                                                          0.0,
-                                                                          0.0,
-                                                                          0.0,
-                                                                          5.0),
-                                                              child: Row(
-                                                                mainAxisSize:
-                                                                    MainAxisSize
-                                                                        .max,
-                                                                mainAxisAlignment:
-                                                                    (FFMainAxisAlignment
-                                                                            .spaceEvenly)
-                                                                        .flutterValue,
-                                                                children: [
-                                                                  Text(
-                                                                    'Precio',
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .center,
-                                                                    style: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .override(
-                                                                          font:
-                                                                              GoogleFonts.inter(
-                                                                            fontWeight:
-                                                                                FontWeight.w300,
-                                                                            fontStyle:
-                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
-                                                                          ),
-                                                                          fontSize:
-                                                                              12.0,
-                                                                          letterSpacing:
-                                                                              0.0,
-                                                                          fontWeight:
-                                                                              FontWeight.w300,
-                                                                          fontStyle: FlutterFlowTheme.of(context)
-                                                                              .bodyMedium
-                                                                              .fontStyle,
-                                                                        ),
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                            Row(
-                                                              mainAxisSize:
-                                                                  MainAxisSize
-                                                                      .max,
-                                                              mainAxisAlignment:
-                                                                  (FFMainAxisAlignment
-                                                                          .spaceEvenly)
-                                                                      .flutterValue,
-                                                              children: [
-                                                                Text(
-                                                                  '₡ ${columnExcedentesRecord.precio.toString()}',
-                                                                  style: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .override(
-                                                                        font: GoogleFonts
-                                                                            .inter(
-                                                                          fontWeight:
-                                                                              FontWeight.w500,
-                                                                          fontStyle: FlutterFlowTheme.of(context)
-                                                                              .bodyMedium
-                                                                              .fontStyle,
-                                                                        ),
-                                                                        fontSize:
-                                                                            12.0,
-                                                                        letterSpacing:
-                                                                            0.0,
-                                                                        fontWeight:
-                                                                            FontWeight.w500,
-                                                                        fontStyle: FlutterFlowTheme.of(context)
-                                                                            .bodyMedium
-                                                                            .fontStyle,
-                                                                      ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Expanded(
-                                                      child: Padding(
-                                                        padding:
-                                                            EdgeInsetsDirectional
-                                                                .fromSTEB(
-                                                                    0.0,
-                                                                    5.0,
-                                                                    0.0,
-                                                                    0.0),
+                                              return Column(
+                                                mainAxisSize: MainAxisSize.max,
+                                                children: [
+                                                  Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.max,
+                                                    children: [
+                                                      Expanded(
                                                         child: Column(
                                                           mainAxisSize:
                                                               MainAxisSize.max,
@@ -619,16 +362,213 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                                               (FFMainAxisAlignment
                                                                       .center)
                                                                   .flutterValue,
+                                                          crossAxisAlignment:
+                                                              (FFCrossAxisAlignment
+                                                                      .center)
+                                                                  .flutterValue,
+                                                          textBaseline:
+                                                              TextBaseline
+                                                                  .alphabetic,
                                                           children: [
-                                                            Padding(
-                                                              padding:
-                                                                  EdgeInsetsDirectional
-                                                                      .fromSTEB(
-                                                                          0.0,
-                                                                          0.0,
-                                                                          0.0,
-                                                                          5.0),
-                                                              child: Row(
+                                                            Expanded(
+                                                              child: Padding(
+                                                                padding:
+                                                                    EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            0,
+                                                                            10,
+                                                                            0,
+                                                                            0),
+                                                                child:
+                                                                    ClipRRect(
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              8),
+                                                                  child: Image
+                                                                      .network(
+                                                                    columnExcedentesRecord
+                                                                        .fotoURL,
+                                                                    width: 80,
+                                                                    height: 80,
+                                                                    fit: BoxFit
+                                                                        .cover,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      Flexible(
+                                                        child:
+                                                            SingleChildScrollView(
+                                                          child: Column(
+                                                            mainAxisSize:
+                                                                MainAxisSize
+                                                                    .max,
+                                                            mainAxisAlignment:
+                                                                (FFMainAxisAlignment
+                                                                        .start)
+                                                                    .flutterValue,
+                                                            children: [
+                                                              Expanded(
+                                                                child: Row(
+                                                                  mainAxisSize:
+                                                                      MainAxisSize
+                                                                          .max,
+                                                                  mainAxisAlignment:
+                                                                      (FFMainAxisAlignment
+                                                                              .start)
+                                                                          .flutterValue,
+                                                                  crossAxisAlignment:
+                                                                      (FFCrossAxisAlignment
+                                                                              .start)
+                                                                          .flutterValue,
+                                                                  textBaseline:
+                                                                      TextBaseline
+                                                                          .alphabetic,
+                                                                  children: [
+                                                                    Text(
+                                                                      listViewReservasRecord
+                                                                          .consumidorNombre,
+                                                                      textAlign:
+                                                                          TextAlign
+                                                                              .center,
+                                                                      style: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodyMedium
+                                                                          .override(
+                                                                            font:
+                                                                                GoogleFonts.inter(
+                                                                              fontWeight: FontWeight.w600,
+                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                            ),
+                                                                            fontSize:
+                                                                                15,
+                                                                            letterSpacing:
+                                                                                0.0,
+                                                                            fontWeight:
+                                                                                FontWeight.w600,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                          ),
+                                                                    ),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                              Expanded(
+                                                                child: Row(
+                                                                  mainAxisSize:
+                                                                      MainAxisSize
+                                                                          .max,
+                                                                  mainAxisAlignment:
+                                                                      (FFMainAxisAlignment
+                                                                              .start)
+                                                                          .flutterValue,
+                                                                  children: [
+                                                                    Text(
+                                                                      columnExcedentesRecord
+                                                                          .nombre,
+                                                                      textAlign:
+                                                                          TextAlign
+                                                                              .center,
+                                                                      style: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodyMedium
+                                                                          .override(
+                                                                            font:
+                                                                                GoogleFonts.inter(
+                                                                              fontWeight: FontWeight.w200,
+                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                            ),
+                                                                            fontSize:
+                                                                                12,
+                                                                            letterSpacing:
+                                                                                0.0,
+                                                                            fontWeight:
+                                                                                FontWeight.w200,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                          ),
+                                                                    ),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  Divider(
+                                                    thickness: 2,
+                                                    indent: 20,
+                                                    endIndent: 20,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .alternate,
+                                                  ),
+                                                  Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.max,
+                                                    children: [
+                                                      Expanded(
+                                                        child: Padding(
+                                                          padding:
+                                                              EdgeInsetsDirectional
+                                                                  .fromSTEB(0,
+                                                                      5, 0, 0),
+                                                          child: Column(
+                                                            mainAxisSize:
+                                                                MainAxisSize
+                                                                    .max,
+                                                            children: [
+                                                              Padding(
+                                                                padding:
+                                                                    EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            0,
+                                                                            0,
+                                                                            0,
+                                                                            5),
+                                                                child: Row(
+                                                                  mainAxisSize:
+                                                                      MainAxisSize
+                                                                          .max,
+                                                                  mainAxisAlignment:
+                                                                      (FFMainAxisAlignment
+                                                                              .spaceEvenly)
+                                                                          .flutterValue,
+                                                                  children: [
+                                                                    Text(
+                                                                      'Precio',
+                                                                      textAlign:
+                                                                          TextAlign
+                                                                              .center,
+                                                                      style: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodyMedium
+                                                                          .override(
+                                                                            font:
+                                                                                GoogleFonts.inter(
+                                                                              fontWeight: FontWeight.w300,
+                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                            ),
+                                                                            fontSize:
+                                                                                12,
+                                                                            letterSpacing:
+                                                                                0.0,
+                                                                            fontWeight:
+                                                                                FontWeight.w300,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                          ),
+                                                                    ),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                              Row(
                                                                 mainAxisSize:
                                                                     MainAxisSize
                                                                         .max,
@@ -638,10 +578,7 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                                                         .flutterValue,
                                                                 children: [
                                                                   Text(
-                                                                    'Tiempo ',
-                                                                    textAlign:
-                                                                        TextAlign
-                                                                            .center,
+                                                                    '₡ ${columnExcedentesRecord.precio.toString()}',
                                                                     style: FlutterFlowTheme.of(
                                                                             context)
                                                                         .bodyMedium
@@ -649,16 +586,16 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                                                           font:
                                                                               GoogleFonts.inter(
                                                                             fontWeight:
-                                                                                FontWeight.w300,
+                                                                                FontWeight.w500,
                                                                             fontStyle:
                                                                                 FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                           ),
                                                                           fontSize:
-                                                                              12.0,
+                                                                              12,
                                                                           letterSpacing:
                                                                               0.0,
                                                                           fontWeight:
-                                                                              FontWeight.w300,
+                                                                              FontWeight.w500,
                                                                           fontStyle: FlutterFlowTheme.of(context)
                                                                               .bodyMedium
                                                                               .fontStyle,
@@ -666,64 +603,126 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                                                   ),
                                                                 ],
                                                               ),
-                                                            ),
-                                                            Row(
-                                                              mainAxisSize:
-                                                                  MainAxisSize
-                                                                      .max,
-                                                              mainAxisAlignment:
-                                                                  (FFMainAxisAlignment
-                                                                          .spaceEvenly)
-                                                                      .flutterValue,
-                                                              children: [
-                                                                Text(
-                                                                  valueOrDefault<
-                                                                      String>(
-                                                                    columnExcedentesRecord
-                                                                        .createdAt
-                                                                        ?.toString(),
-                                                                    '0',
-                                                                  ),
-                                                                  style: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .override(
-                                                                        font: GoogleFonts
-                                                                            .inter(
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      Expanded(
+                                                        child: Padding(
+                                                          padding:
+                                                              EdgeInsetsDirectional
+                                                                  .fromSTEB(0,
+                                                                      5, 0, 0),
+                                                          child: Column(
+                                                            mainAxisSize:
+                                                                MainAxisSize
+                                                                    .max,
+                                                            mainAxisAlignment:
+                                                                (FFMainAxisAlignment
+                                                                        .center)
+                                                                    .flutterValue,
+                                                            children: [
+                                                              Padding(
+                                                                padding:
+                                                                    EdgeInsetsDirectional
+                                                                        .fromSTEB(
+                                                                            0,
+                                                                            0,
+                                                                            0,
+                                                                            5),
+                                                                child: Row(
+                                                                  mainAxisSize:
+                                                                      MainAxisSize
+                                                                          .max,
+                                                                  mainAxisAlignment:
+                                                                      (FFMainAxisAlignment
+                                                                              .spaceEvenly)
+                                                                          .flutterValue,
+                                                                  children: [
+                                                                    Text(
+                                                                      'Tiempo ',
+                                                                      textAlign:
+                                                                          TextAlign
+                                                                              .center,
+                                                                      style: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodyMedium
+                                                                          .override(
+                                                                            font:
+                                                                                GoogleFonts.inter(
+                                                                              fontWeight: FontWeight.w300,
+                                                                              fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                            ),
+                                                                            fontSize:
+                                                                                12,
+                                                                            letterSpacing:
+                                                                                0.0,
+                                                                            fontWeight:
+                                                                                FontWeight.w300,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                          ),
+                                                                    ),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                              Row(
+                                                                mainAxisSize:
+                                                                    MainAxisSize
+                                                                        .max,
+                                                                mainAxisAlignment:
+                                                                    (FFMainAxisAlignment
+                                                                            .spaceEvenly)
+                                                                        .flutterValue,
+                                                                children: [
+                                                                  Text(
+                                                                    valueOrDefault<
+                                                                        String>(
+                                                                      columnExcedentesRecord
+                                                                          .createdAt
+                                                                          ?.toString(),
+                                                                      '0',
+                                                                    ),
+                                                                    style: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .override(
+                                                                          font:
+                                                                              GoogleFonts.inter(
+                                                                            fontWeight:
+                                                                                FontWeight.w500,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                          ),
+                                                                          color:
+                                                                              FlutterFlowTheme.of(context).error,
+                                                                          fontSize:
+                                                                              12,
+                                                                          letterSpacing:
+                                                                              0.0,
                                                                           fontWeight:
                                                                               FontWeight.w500,
                                                                           fontStyle: FlutterFlowTheme.of(context)
                                                                               .bodyMedium
                                                                               .fontStyle,
                                                                         ),
-                                                                        color: FlutterFlowTheme.of(context)
-                                                                            .error,
-                                                                        fontSize:
-                                                                            12.0,
-                                                                        letterSpacing:
-                                                                            0.0,
-                                                                        fontWeight:
-                                                                            FontWeight.w500,
-                                                                        fontStyle: FlutterFlowTheme.of(context)
-                                                                            .bodyMedium
-                                                                            .fontStyle,
-                                                                      ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ],
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            ],
+                                                          ),
                                                         ),
                                                       ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ],
-                                            );
-                                          },
-                                        );
-                                      },
-                                    );
-                                  },
+                                                    ],
+                                                  ),
+                                                ],
+                                              );
+                                            },
+                                          );
+                                        },
+                                      );
+                                    },
+                                  ),
                                 ),
                               ),
                             ),
@@ -758,10 +757,10 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                   decoration: BoxDecoration(
                                     color: FlutterFlowTheme.of(context)
                                         .primaryBackground,
-                                    borderRadius: BorderRadius.circular(24.0),
+                                    borderRadius: BorderRadius.circular(24),
                                     shape: BoxShape.rectangle,
                                     border: Border.all(
-                                      width: 1.0,
+                                      width: 1,
                                     ),
                                   ),
                                   child: StreamBuilder<List<ReservasRecord>>(
@@ -778,8 +777,8 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                       if (!snapshot.hasData) {
                                         return Center(
                                           child: SizedBox(
-                                            width: 50.0,
-                                            height: 50.0,
+                                            width: 50,
+                                            height: 50,
                                             child: CircularProgressIndicator(
                                               valueColor:
                                                   AlwaysStoppedAnimation<Color>(
@@ -805,7 +804,7 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                               listViewReservasRecordList[
                                                   listViewIndex];
                                           return Padding(
-                                            padding: EdgeInsets.all(16.0),
+                                            padding: EdgeInsets.all(16),
                                             child: Container(
                                               decoration: BoxDecoration(),
                                               child: Row(
@@ -821,7 +820,7 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                                     color: FlutterFlowTheme.of(
                                                             context)
                                                         .success,
-                                                    size: 24.0,
+                                                    size: 24,
                                                   ),
                                                   Expanded(
                                                     flex: 1,
@@ -907,8 +906,8 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                                                 lineHeight: 1.4,
                                                               ),
                                                         ),
-                                                      ].divide(SizedBox(
-                                                          height: 4.0)),
+                                                      ].divide(
+                                                          SizedBox(height: 4)),
                                                     ),
                                                   ),
                                                   Text(
@@ -947,7 +946,7 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                                           lineHeight: 1.4,
                                                         ),
                                                   ),
-                                                ].divide(SizedBox(width: 16.0)),
+                                                ].divide(SizedBox(width: 16)),
                                               ),
                                             ),
                                           );
@@ -956,9 +955,9 @@ class _RecibirAvisoDeNuevaReservaWidgetState
                                     },
                                   ),
                                 ),
-                              ].divide(SizedBox(height: 16.0)),
+                              ].divide(SizedBox(height: 16)),
                             ),
-                          ].divide(SizedBox(height: 24.0)),
+                          ].divide(SizedBox(height: 24)),
                         ),
                       ),
                     ),

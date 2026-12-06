@@ -5,9 +5,13 @@ import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+
 import 'consultar_reservas_recibidas_model.dart';
 export 'consultar_reservas_recibidas_model.dart';
 
@@ -58,8 +62,8 @@ class _ConsultarReservasRecibidasWidgetState
           if (!snapshot.hasData) {
             return Center(
               child: SizedBox(
-                width: 50.0,
-                height: 50.0,
+                width: 50,
+                height: 50,
                 child: CircularProgressIndicator(
                   valueColor: AlwaysStoppedAnimation<Color>(
                     FlutterFlowTheme.of(context).primary,
@@ -71,8 +75,8 @@ class _ConsultarReservasRecibidasWidgetState
           List<ReservasRecord> stackReservasRecordList = snapshot.data!;
 
           return Container(
-            width: MediaQuery.sizeOf(context).width * 1.0,
-            height: MediaQuery.sizeOf(context).height * 1.0,
+            width: MediaQuery.sizeOf(context).width,
+            height: MediaQuery.sizeOf(context).height,
             child: Stack(
               children:
                   List.generate(stackReservasRecordList.length, (stackIndex) {
@@ -90,8 +94,8 @@ class _ConsultarReservasRecibidasWidgetState
                     if (!snapshot.hasData) {
                       return Center(
                         child: SizedBox(
-                          width: 50.0,
-                          height: 50.0,
+                          width: 50,
+                          height: 50,
                           child: CircularProgressIndicator(
                             valueColor: AlwaysStoppedAnimation<Color>(
                               FlutterFlowTheme.of(context).primary,
@@ -112,8 +116,8 @@ class _ConsultarReservasRecibidasWidgetState
                             : null;
 
                     return Container(
-                      width: MediaQuery.sizeOf(context).width * 1.0,
-                      height: MediaQuery.sizeOf(context).height * 1.0,
+                      width: MediaQuery.sizeOf(context).width,
+                      height: MediaQuery.sizeOf(context).height,
                       decoration: BoxDecoration(
                         color: FlutterFlowTheme.of(context).secondaryBackground,
                         image: DecorationImage(
@@ -124,8 +128,7 @@ class _ConsultarReservasRecibidasWidgetState
                         ),
                       ),
                       child: Padding(
-                        padding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 80.0, 0.0, 0.0),
+                        padding: EdgeInsetsDirectional.fromSTEB(0, 80, 0, 0),
                         child: Stack(
                           children: [
                             Column(
@@ -156,7 +159,7 @@ class _ConsultarReservasRecibidasWidgetState
                                           Padding(
                                             padding:
                                                 EdgeInsetsDirectional.fromSTEB(
-                                                    0.0, 50.0, 0.0, 0.0),
+                                                    0, 50, 0, 0),
                                             child: Text(
                                               'Reservas Recibidas',
                                               style: FlutterFlowTheme.of(
@@ -166,10 +169,7 @@ class _ConsultarReservasRecibidasWidgetState
                                                     font:
                                                         GoogleFonts.interTight(
                                                       fontWeight:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .titleMedium
-                                                              .fontWeight,
+                                                          FontWeight.bold,
                                                       fontStyle:
                                                           FlutterFlowTheme.of(
                                                                   context)
@@ -177,13 +177,9 @@ class _ConsultarReservasRecibidasWidgetState
                                                               .fontStyle,
                                                     ),
                                                     color: Colors.black,
-                                                    fontSize: 25.0,
+                                                    fontSize: 35,
                                                     letterSpacing: 0.0,
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .titleMedium
-                                                            .fontWeight,
+                                                    fontWeight: FontWeight.bold,
                                                     fontStyle:
                                                         FlutterFlowTheme.of(
                                                                 context)
@@ -199,8 +195,7 @@ class _ConsultarReservasRecibidasWidgetState
                                         children: [
                                           Container(
                                             width: MediaQuery.sizeOf(context)
-                                                    .width *
-                                                1.0,
+                                                .width,
                                             height: MediaQuery.sizeOf(context)
                                                     .height *
                                                 0.7,
@@ -227,8 +222,8 @@ class _ConsultarReservasRecibidasWidgetState
                                                   if (!snapshot.hasData) {
                                                     return Center(
                                                       child: SizedBox(
-                                                        width: 50.0,
-                                                        height: 50.0,
+                                                        width: 50,
+                                                        height: 50,
                                                         child:
                                                             CircularProgressIndicator(
                                                           valueColor:
@@ -255,7 +250,7 @@ class _ConsultarReservasRecibidasWidgetState
                                                         listaPublicacionesReservasRecordList
                                                             .length,
                                                     separatorBuilder: (_, __) =>
-                                                        SizedBox(height: 20.0),
+                                                        SizedBox(height: 10),
                                                     itemBuilder: (context,
                                                         listaPublicacionesIndex) {
                                                       final listaPublicacionesReservasRecord =
@@ -288,9 +283,8 @@ class _ConsultarReservasRecibidasWidgetState
                                                         child: Container(
                                                           width:
                                                               MediaQuery.sizeOf(
-                                                                          context)
-                                                                      .width *
-                                                                  1.0,
+                                                                      context)
+                                                                  .width,
                                                           decoration:
                                                               BoxDecoration(
                                                             color: FlutterFlowTheme
@@ -311,10 +305,10 @@ class _ConsultarReservasRecibidasWidgetState
                                                                 padding:
                                                                     EdgeInsetsDirectional
                                                                         .fromSTEB(
-                                                                            6.0,
-                                                                            6.0,
-                                                                            6.0,
-                                                                            6.0),
+                                                                            6,
+                                                                            6,
+                                                                            6,
+                                                                            6),
                                                                 child: Column(
                                                                   mainAxisSize:
                                                                       MainAxisSize
@@ -344,7 +338,7 @@ class _ConsultarReservasRecibidasWidgetState
                                                                               fontStyle: FlutterFlowTheme.of(context).titleLarge.fontStyle,
                                                                             ),
                                                                             fontSize:
-                                                                                30.0,
+                                                                                30,
                                                                             letterSpacing:
                                                                                 0.0,
                                                                             fontWeight:
@@ -365,7 +359,7 @@ class _ConsultarReservasRecibidasWidgetState
                                                                               fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
                                                                             ),
                                                                             fontSize:
-                                                                                18.0,
+                                                                                18,
                                                                             letterSpacing:
                                                                                 0.0,
                                                                             fontWeight:
@@ -392,7 +386,7 @@ class _ConsultarReservasRecibidasWidgetState
                                                                               fontStyle: FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                                                                             ),
                                                                             fontSize:
-                                                                                15.0,
+                                                                                15,
                                                                             letterSpacing:
                                                                                 0.0,
                                                                             fontWeight:
@@ -411,7 +405,7 @@ class _ConsultarReservasRecibidasWidgetState
                                                                         color: Color(
                                                                             0xFFD5D6D7),
                                                                         borderRadius:
-                                                                            BorderRadius.circular(8.0),
+                                                                            BorderRadius.circular(8),
                                                                         border:
                                                                             Border.all(
                                                                           color:
@@ -421,8 +415,8 @@ class _ConsultarReservasRecibidasWidgetState
                                                                       child:
                                                                           Align(
                                                                         alignment: AlignmentDirectional(
-                                                                            0.0,
-                                                                            0.0),
+                                                                            0,
+                                                                            0),
                                                                         child:
                                                                             Text(
                                                                           valueOrDefault<
@@ -449,11 +443,11 @@ class _ConsultarReservasRecibidasWidgetState
                                                                     ),
                                                                   ].divide(SizedBox(
                                                                       height:
-                                                                          10.0)),
+                                                                          10)),
                                                                 ),
                                                               ),
                                                             ].divide(SizedBox(
-                                                                width: 20.0)),
+                                                                width: 20)),
                                                           ),
                                                         ),
                                                       );
@@ -472,13 +466,13 @@ class _ConsultarReservasRecibidasWidgetState
                             ),
                             FlutterFlowIconButton(
                               borderColor: Colors.transparent,
-                              borderRadius: 30.0,
-                              borderWidth: 1.0,
-                              buttonSize: 60.0,
+                              borderRadius: 30,
+                              borderWidth: 1,
+                              buttonSize: 60,
                               icon: Icon(
                                 Icons.arrow_back_rounded,
                                 color: FlutterFlowTheme.of(context).success,
-                                size: 30.0,
+                                size: 30,
                               ),
                               onPressed: () async {
                                 context.pushNamed(
