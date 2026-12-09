@@ -1737,7 +1737,8 @@ class _PublicarExcedenteAlimentarioWidgetState
                                               } else {
                                                 return Catergorias.Lacteos;
                                               }
-                                            }(),
+                                            }()
+                                                .name,
                                           ));
 
                                       context.goNamed(

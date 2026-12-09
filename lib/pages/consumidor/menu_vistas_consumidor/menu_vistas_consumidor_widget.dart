@@ -112,7 +112,7 @@ class _MenuVistasConsumidorWidgetState
                                   color: Colors.transparent,
                                   child: ListTile(
                                     title: Text(
-                                      'Visualizar excedentes disponibles',
+                                      'Explorar excedentes',
                                       textAlign: TextAlign.center,
                                       style: FlutterFlowTheme.of(context)
                                           .titleLarge
@@ -164,7 +164,7 @@ class _MenuVistasConsumidorWidgetState
                                   color: Colors.transparent,
                                   child: ListTile(
                                     title: Text(
-                                      'Consultar o cancelar mis excedentes',
+                                      'Mis reservas',
                                       textAlign: TextAlign.center,
                                       style: FlutterFlowTheme.of(context)
                                           .titleLarge
@@ -216,7 +216,7 @@ class _MenuVistasConsumidorWidgetState
                                   color: Colors.transparent,
                                   child: ListTile(
                                     title: Text(
-                                      'Notificaciones de reserva',
+                                      'Notificaciones',
                                       textAlign: TextAlign.center,
                                       style: FlutterFlowTheme.of(context)
                                           .titleLarge
@@ -268,7 +268,7 @@ class _MenuVistasConsumidorWidgetState
                                   color: Colors.transparent,
                                   child: ListTile(
                                     title: Text(
-                                      'Notificaciones de retiro',
+                                      'Recordatorios de retiro',
                                       textAlign: TextAlign.center,
                                       style: FlutterFlowTheme.of(context)
                                           .titleLarge
@@ -357,7 +357,7 @@ class _MenuVistasConsumidorWidgetState
                             ),
                           ),
                         ),
-                      ],
+                      ].divide(SizedBox(height: 10.0)),
                     ),
                   ),
                 ),

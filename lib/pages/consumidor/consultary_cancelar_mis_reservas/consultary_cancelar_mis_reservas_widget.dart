@@ -130,7 +130,6 @@ class _ConsultaryCancelarMisReservasWidgetState
                 Expanded(
                   child: Container(
                     width: MediaQuery.sizeOf(context).width * 1.0,
-                    height: MediaQuery.sizeOf(context).height * 1.0,
                     decoration: BoxDecoration(
                       color: FlutterFlowTheme.of(context).secondaryBackground,
                       image: DecorationImage(
@@ -140,34 +139,34 @@ class _ConsultaryCancelarMisReservasWidgetState
                         ).image,
                       ),
                     ),
-                    child: SingleChildScrollView(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.max,
-                        mainAxisAlignment:
-                            (FFMainAxisAlignment.center).flutterValue,
-                        children: [
-                          if (consultaryCancelarMisReservasReservasRecordList
-                                  .length
-                                  .toString() ==
-                              '0')
-                            Padding(
-                              padding: EdgeInsets.all(10.0),
-                              child: Text(
-                                'No tienes reservas registradas',
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
-                                    .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FontWeight.w600,
-                                        fontStyle: FontStyle.italic,
-                                      ),
-                                      fontSize: 18.0,
-                                      letterSpacing: 0.0,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment:
+                          (FFMainAxisAlignment.start).flutterValue,
+                      children: [
+                        if (consultaryCancelarMisReservasReservasRecordList
+                                .length
+                                .toString() ==
+                            '0')
+                          Padding(
+                            padding: EdgeInsets.all(10.0),
+                            child: Text(
+                              'No tienes reservas registradas',
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    font: GoogleFonts.inter(
                                       fontWeight: FontWeight.w600,
                                       fontStyle: FontStyle.italic,
                                     ),
-                              ),
+                                    fontSize: 18.0,
+                                    letterSpacing: 0.0,
+                                    fontWeight: FontWeight.w600,
+                                    fontStyle: FontStyle.italic,
+                                  ),
                             ),
+                          ),
+                        if (currentUserUid != '')
                           Expanded(
                             child: Padding(
                               padding: EdgeInsets.all(
@@ -178,10 +177,13 @@ class _ConsultaryCancelarMisReservasWidgetState
                               child: StreamBuilder<List<ReservasRecord>>(
                                 stream: queryReservasRecord(
                                   queryBuilder: (reservasRecord) =>
-                                      reservasRecord.where(
-                                    'consumidorRef',
-                                    isEqualTo: currentUserReference,
-                                  ),
+                                      reservasRecord
+                                          .where(
+                                            'consumidorRef',
+                                            isEqualTo: currentUserReference,
+                                          )
+                                          .orderBy('createdAt',
+                                              descending: true),
                                 ),
                                 builder: (context, snapshot) {
                                   // Customize what your widget looks like when it's loading.
@@ -206,133 +208,166 @@ class _ConsultaryCancelarMisReservasWidgetState
 
                                   return ListView.separated(
                                     padding: EdgeInsets.zero,
-                                    shrinkWrap: true,
+                                    primary: false,
                                     scrollDirection: Axis.vertical,
                                     itemCount:
                                         listViewReservasRecordList.length,
                                     separatorBuilder: (_, __) =>
-                                        SizedBox(height: 5.0),
+                                        SizedBox(height: 0.0),
                                     itemBuilder: (context, listViewIndex) {
                                       final listViewReservasRecord =
                                           listViewReservasRecordList[
                                               listViewIndex];
-                                      return Padding(
-                                        padding: EdgeInsets.all(
-                                            FlutterFlowTheme.of(context)
-                                                .designToken
-                                                .spacing
-                                                .sm),
-                                        child: Container(
-                                          width: 100.0,
-                                          height: 126.6,
-                                          decoration: BoxDecoration(
-                                            color: Color(0xFFF0FADD),
-                                          ),
-                                          child:
-                                              StreamBuilder<ExcedentesRecord>(
-                                            stream:
-                                                ExcedentesRecord.getDocument(
-                                                    listViewReservasRecord
-                                                        .excedenteRef!),
-                                            builder: (context, snapshot) {
-                                              // Customize what your widget looks like when it's loading.
-                                              if (!snapshot.hasData) {
-                                                return Center(
-                                                  child: SizedBox(
-                                                    width: 50.0,
-                                                    height: 50.0,
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                      valueColor:
-                                                          AlwaysStoppedAnimation<
-                                                              Color>(
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .primary,
+                                      return Visibility(
+                                        visible: currentUserUid != '',
+                                        child: Padding(
+                                          padding:
+                                              EdgeInsetsDirectional.fromSTEB(
+                                                  10.0, 10.0, 10.0, 10.0),
+                                          child: Container(
+                                            width: 100.0,
+                                            decoration: BoxDecoration(
+                                              color: Color(0xFFF0FADD),
+                                              borderRadius:
+                                                  BorderRadius.circular(12.0),
+                                            ),
+                                            child:
+                                                StreamBuilder<ExcedentesRecord>(
+                                              stream:
+                                                  ExcedentesRecord.getDocument(
+                                                      listViewReservasRecord
+                                                          .excedenteRef!),
+                                              builder: (context, snapshot) {
+                                                // Customize what your widget looks like when it's loading.
+                                                if (!snapshot.hasData) {
+                                                  return Center(
+                                                    child: SizedBox(
+                                                      width: 50.0,
+                                                      height: 50.0,
+                                                      child:
+                                                          CircularProgressIndicator(
+                                                        valueColor:
+                                                            AlwaysStoppedAnimation<
+                                                                Color>(
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .primary,
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
-                                                );
-                                              }
+                                                  );
+                                                }
 
-                                              final rowExcedentesRecord =
-                                                  snapshot.data!;
+                                                final rowExcedentesRecord =
+                                                    snapshot.data!;
 
-                                              return Row(
-                                                mainAxisSize: MainAxisSize.max,
-                                                mainAxisAlignment:
-                                                    (FFMainAxisAlignment
-                                                            .spaceEvenly)
-                                                        .flutterValue,
-                                                children: [
-                                                  Padding(
-                                                    padding: EdgeInsets.all(
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .designToken
-                                                            .spacing
-                                                            .xs),
-                                                    child: Column(
-                                                      mainAxisSize:
-                                                          MainAxisSize.max,
-                                                      mainAxisAlignment:
-                                                          (FFMainAxisAlignment
-                                                                  .center)
-                                                              .flutterValue,
-                                                      children: [
-                                                        Column(
-                                                          mainAxisSize:
-                                                              MainAxisSize.max,
-                                                          children: [
-                                                            Container(
-                                                              width: 100.0,
-                                                              height: 100.0,
-                                                              decoration:
-                                                                  BoxDecoration(
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .secondaryBackground,
-                                                              ),
-                                                              child: ClipRRect(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            8.0),
-                                                                child: Image
-                                                                    .network(
-                                                                  rowExcedentesRecord
-                                                                      .fotoURL,
-                                                                  width: 200.0,
-                                                                  height: 200.0,
-                                                                  fit: BoxFit
-                                                                      .cover,
+                                                return Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.max,
+                                                  mainAxisAlignment:
+                                                      (FFMainAxisAlignment
+                                                              .start)
+                                                          .flutterValue,
+                                                  children: [
+                                                    Padding(
+                                                      padding: EdgeInsets.all(
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .designToken
+                                                              .spacing
+                                                              .xs),
+                                                      child: Column(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        mainAxisAlignment:
+                                                            (FFMainAxisAlignment
+                                                                    .center)
+                                                                .flutterValue,
+                                                        children: [
+                                                          Column(
+                                                            mainAxisSize:
+                                                                MainAxisSize
+                                                                    .max,
+                                                            children: [
+                                                              Container(
+                                                                width: 100.0,
+                                                                height: 100.0,
+                                                                decoration:
+                                                                    BoxDecoration(
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .secondaryBackground,
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              10.0),
+                                                                ),
+                                                                child:
+                                                                    ClipRRect(
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              10.0),
+                                                                  child: Image
+                                                                      .network(
+                                                                    rowExcedentesRecord
+                                                                        .fotoURL,
+                                                                    width:
+                                                                        100.0,
+                                                                    height:
+                                                                        100.0,
+                                                                    fit: BoxFit
+                                                                        .cover,
+                                                                  ),
                                                                 ),
                                                               ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ],
+                                                            ],
+                                                          ),
+                                                        ],
+                                                      ),
                                                     ),
-                                                  ),
-                                                  Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(0.0, 5.0,
-                                                                0.0, 5.0),
-                                                    child: Column(
-                                                      mainAxisSize:
-                                                          MainAxisSize.max,
-                                                      children: [
-                                                        Text(
-                                                          listViewReservasRecord
-                                                              .nombreProducto,
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                font:
-                                                                    GoogleFonts
-                                                                        .inter(
+                                                    Expanded(
+                                                      child: Column(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        mainAxisAlignment:
+                                                            (FFMainAxisAlignment
+                                                                    .center)
+                                                                .flutterValue,
+                                                        crossAxisAlignment:
+                                                            (FFCrossAxisAlignment
+                                                                    .start)
+                                                                .flutterValue,
+                                                        textBaseline:
+                                                            TextBaseline
+                                                                .alphabetic,
+                                                        children: [
+                                                          Text(
+                                                            listViewReservasRecord
+                                                                .nombreProducto,
+                                                            textAlign:
+                                                                TextAlign.start,
+                                                            style: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .bodyMedium
+                                                                .override(
+                                                                  font:
+                                                                      GoogleFonts
+                                                                          .inter(
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: Color(
+                                                                      0xFF121212),
+                                                                  fontSize:
+                                                                      16.0,
+                                                                  letterSpacing:
+                                                                      0.0,
                                                                   fontWeight:
                                                                       FontWeight
                                                                           .w600,
@@ -341,69 +376,34 @@ class _ConsultaryCancelarMisReservasWidgetState
                                                                       .bodyMedium
                                                                       .fontStyle,
                                                                 ),
-                                                                color: Color(
-                                                                    0xFF121212),
-                                                                fontSize: 18.0,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                              ),
-                                                        ),
-                                                        Text(
-                                                          listViewReservasRecord
-                                                              .comercioNombre,
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                font:
-                                                                    GoogleFonts
-                                                                        .inter(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                                ),
-                                                                color: Colors
-                                                                    .black,
-                                                                fontSize: 16.0,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                              ),
-                                                        ),
-                                                        Text(
-                                                          valueOrDefault<
-                                                              String>(
-                                                            listViewReservasRecord
-                                                                .estadoReserva
-                                                                ?.name,
-                                                            'sin estado',
                                                           ),
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                font:
-                                                                    GoogleFonts
-                                                                        .inter(
+                                                          Text(
+                                                            listViewReservasRecord
+                                                                .comercioNombre,
+                                                            textAlign:
+                                                                TextAlign.start,
+                                                            style: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .bodyMedium
+                                                                .override(
+                                                                  font:
+                                                                      GoogleFonts
+                                                                          .inter(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: Colors
+                                                                      .black,
+                                                                  fontSize:
+                                                                      14.0,
+                                                                  letterSpacing:
+                                                                      0.0,
                                                                   fontWeight: FlutterFlowTheme.of(
                                                                           context)
                                                                       .bodyMedium
@@ -413,150 +413,269 @@ class _ConsultaryCancelarMisReservasWidgetState
                                                                       .bodyMedium
                                                                       .fontStyle,
                                                                 ),
-                                                                color: Color(
-                                                                    0xFF010101),
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
+                                                          ),
+                                                          Text(
+                                                            valueOrDefault<
+                                                                String>(
+                                                              listViewReservasRecord
+                                                                  .estadoReserva
+                                                                  ?.name,
+                                                              'sin estado',
+                                                            ),
+                                                            textAlign:
+                                                                TextAlign.start,
+                                                            style: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .bodyMedium
+                                                                .override(
+                                                                  font:
+                                                                      GoogleFonts
+                                                                          .inter(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: Color(
+                                                                      0xFF010101),
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                          ),
+                                                          Text(
+                                                            'Producto: ${rowExcedentesRecord.estado?.name}',
+                                                            textAlign:
+                                                                TextAlign.start,
+                                                            style: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .bodyMedium
+                                                                .override(
+                                                                  font:
+                                                                      GoogleFonts
+                                                                          .inter(
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: Color(
+                                                                      0xFF010101),
+                                                                  fontSize:
+                                                                      13.0,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                          ),
+                                                          Padding(
+                                                            padding:
+                                                                EdgeInsetsDirectional
+                                                                    .fromSTEB(
+                                                                        0.0,
+                                                                        4.0,
+                                                                        0.0,
+                                                                        4.0),
+                                                            child: Text(
+                                                              'Retirar antes de:  ${dateTimeFormat(
+                                                                "dd/MM/yyyy hh:mm a",
+                                                                listViewReservasRecord
+                                                                    .horaLimiteRetiro,
+                                                                locale: FFLocalizations.of(
                                                                         context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                              ),
-                                                        ),
-                                                        if (listViewReservasRecord
-                                                                .estadoReserva ==
-                                                            EstadoReserva
-                                                                .Pendiente)
-                                                          FFButtonWidget(
-                                                            onPressed:
-                                                                () async {
-                                                              final firestoreBatch =
-                                                                  FirebaseFirestore
-                                                                      .instance
-                                                                      .batch();
-                                                              try {
-                                                                var confirmDialogResponse =
-                                                                    await showDialog<
-                                                                            bool>(
-                                                                          context:
-                                                                              context,
-                                                                          builder:
-                                                                              (alertDialogContext) {
-                                                                            return AlertDialog(
-                                                                              title: Text('Cancelar reserva'),
-                                                                              content: Text('¿Está seguro de que desea cancelar esta reserva?'),
-                                                                              actions: [
-                                                                                TextButton(
-                                                                                  onPressed: () => Navigator.pop(alertDialogContext, false),
-                                                                                  child: Text('No,regresar'),
-                                                                                ),
-                                                                                TextButton(
-                                                                                  onPressed: () => Navigator.pop(alertDialogContext, true),
-                                                                                  child: Text('Sí,cancelar'),
-                                                                                ),
-                                                                              ],
-                                                                            );
-                                                                          },
-                                                                        ) ??
-                                                                        false;
-                                                                if (confirmDialogResponse) {
-                                                                  if (listViewReservasRecord
-                                                                          .estadoReserva ==
-                                                                      EstadoReserva
-                                                                          .Pendiente) {
-                                                                    firestoreBatch
-                                                                        .update(
-                                                                            listViewReservasRecord.reference,
-                                                                            createReservasRecordData(
-                                                                              estadoReserva: EstadoReserva.Cancelado,
-                                                                              updatedAt: getCurrentTimestamp,
-                                                                            ));
-
-                                                                    firestoreBatch
-                                                                        .update(
-                                                                            listViewReservasRecord.excedenteRef!,
-                                                                            {
-                                                                          ...createExcedentesRecordData(
+                                                                    .languageCode,
+                                                              )}',
+                                                              textAlign:
+                                                                  TextAlign
+                                                                      .start,
+                                                              maxLines: 2,
+                                                              style: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodyMedium
+                                                                  .override(
+                                                                    font: GoogleFonts
+                                                                        .roboto(
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w500,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodyMedium
+                                                                          .fontStyle,
+                                                                    ),
+                                                                    color: Color(
+                                                                        0xFF386B24),
+                                                                    fontSize:
+                                                                        11.0,
+                                                                    letterSpacing:
+                                                                        0.0,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
+                                                            ),
+                                                          ),
+                                                          if (listViewReservasRecord
+                                                                  .estadoReserva ==
+                                                              EstadoReserva
+                                                                  .Pendiente)
+                                                            FFButtonWidget(
+                                                              onPressed:
+                                                                  () async {
+                                                                final firestoreBatch =
+                                                                    FirebaseFirestore
+                                                                        .instance
+                                                                        .batch();
+                                                                try {
+                                                                  var confirmDialogResponse =
+                                                                      await showDialog<
+                                                                              bool>(
+                                                                            context:
+                                                                                context,
+                                                                            builder:
+                                                                                (alertDialogContext) {
+                                                                              return AlertDialog(
+                                                                                title: Text('Cancelar reserva'),
+                                                                                content: Text('¿Está seguro de que desea cancelar esta reserva?'),
+                                                                                actions: [
+                                                                                  TextButton(
+                                                                                    onPressed: () => Navigator.pop(alertDialogContext, false),
+                                                                                    child: Text('No,regresar'),
+                                                                                  ),
+                                                                                  TextButton(
+                                                                                    onPressed: () => Navigator.pop(alertDialogContext, true),
+                                                                                    child: Text('Sí,cancelar'),
+                                                                                  ),
+                                                                                ],
+                                                                              );
+                                                                            },
+                                                                          ) ??
+                                                                          false;
+                                                                  if (confirmDialogResponse) {
+                                                                    if ((listViewReservasRecord.estadoReserva ==
+                                                                            EstadoReserva
+                                                                                .Pendiente) &&
+                                                                        (listViewReservasRecord.horaLimiteRetiro! >
+                                                                            getCurrentTimestamp)) {
+                                                                      firestoreBatch.update(
+                                                                          listViewReservasRecord.reference,
+                                                                          createReservasRecordData(
+                                                                            estadoReserva:
+                                                                                EstadoReserva.Cancelado,
                                                                             updatedAt:
                                                                                 getCurrentTimestamp,
-                                                                          ),
-                                                                          ...mapToFirestore(
-                                                                            {
-                                                                              'cantidadDisponibles': FieldValue.increment(listViewReservasRecord.cantidad),
-                                                                            },
-                                                                          ),
-                                                                        });
+                                                                          ));
 
-                                                                    firestoreBatch.set(
-                                                                        NotificacionesRecord.collection.doc(),
-                                                                        createNotificacionesRecordData(
-                                                                          destinatarioRef:
-                                                                              listViewReservasRecord.consumidorRef,
-                                                                          tipoNotificacion:
-                                                                              TipoNotificacion.cancelacionReserva,
-                                                                          titulo:
-                                                                              'Reserva cancelada',
-                                                                          mensaje:
-                                                                              'Su reserva ha sido cancelada correctamente',
-                                                                          reservaRef:
-                                                                              listViewReservasRecord.reference,
-                                                                          excendenteRef:
-                                                                              listViewReservasRecord.excedenteRef,
-                                                                          leida:
-                                                                              false,
-                                                                          createdAt:
-                                                                              getCurrentTimestamp,
-                                                                        ));
-                                                                  }
-                                                                }
-                                                              } finally {
-                                                                await firestoreBatch
-                                                                    .commit();
-                                                              }
-                                                            },
-                                                            text:
-                                                                'Cancelar Reserva',
-                                                            options:
-                                                                FFButtonOptions(
-                                                              height: 40.0,
-                                                              padding:
-                                                                  EdgeInsetsDirectional
-                                                                      .fromSTEB(
-                                                                          16.0,
-                                                                          0.0,
-                                                                          16.0,
-                                                                          0.0),
-                                                              iconPadding:
-                                                                  EdgeInsetsDirectional
-                                                                      .fromSTEB(
-                                                                          0.0,
-                                                                          0.0,
-                                                                          0.0,
-                                                                          0.0),
-                                                              color:
-                                                                  Colors.white,
-                                                              textStyle:
-                                                                  FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .titleSmall
-                                                                      .override(
-                                                                        font: GoogleFonts
-                                                                            .interTight(
-                                                                          fontWeight: FlutterFlowTheme.of(context)
-                                                                              .titleSmall
-                                                                              .fontWeight,
-                                                                          fontStyle: FlutterFlowTheme.of(context)
-                                                                              .titleSmall
-                                                                              .fontStyle,
+                                                                      firestoreBatch
+                                                                          .update(
+                                                                              listViewReservasRecord.excedenteRef!,
+                                                                              {
+                                                                            ...createExcedentesRecordData(
+                                                                              updatedAt: getCurrentTimestamp,
+                                                                            ),
+                                                                            ...mapToFirestore(
+                                                                              {
+                                                                                'cantidadDisponibles': FieldValue.increment(listViewReservasRecord.cantidad),
+                                                                              },
+                                                                            ),
+                                                                          });
+
+                                                                      firestoreBatch.set(
+                                                                          NotificacionesRecord.collection.doc(),
+                                                                          createNotificacionesRecordData(
+                                                                            destinatarioRef:
+                                                                                listViewReservasRecord.consumidorRef,
+                                                                            tipoNotificacion:
+                                                                                TipoNotificacion.cancelacionReserva,
+                                                                            titulo:
+                                                                                'Reserva cancelada',
+                                                                            mensaje:
+                                                                                'Su reserva ha sido cancelada correctamente',
+                                                                            reservaRef:
+                                                                                listViewReservasRecord.reference,
+                                                                            excendenteRef:
+                                                                                listViewReservasRecord.excedenteRef,
+                                                                            leida:
+                                                                                false,
+                                                                            createdAt:
+                                                                                getCurrentTimestamp,
+                                                                          ));
+                                                                    } else {
+                                                                      ScaffoldMessenger.of(
+                                                                              context)
+                                                                          .showSnackBar(
+                                                                        SnackBar(
+                                                                          content:
+                                                                              Text(
+                                                                            'No se puede cancelar la reserva porque el plazo permitido ha vencido o la reserva ya no está pendiente',
+                                                                            style:
+                                                                                TextStyle(
+                                                                              color: FlutterFlowTheme.of(context).primaryText,
+                                                                            ),
+                                                                          ),
+                                                                          duration:
+                                                                              Duration(milliseconds: 4000),
+                                                                          backgroundColor:
+                                                                              FlutterFlowTheme.of(context).error,
                                                                         ),
-                                                                        color: Color(
-                                                                            0xE2059787),
-                                                                        letterSpacing:
+                                                                      );
+                                                                    }
+                                                                  }
+                                                                } finally {
+                                                                  await firestoreBatch
+                                                                      .commit();
+                                                                }
+                                                              },
+                                                              text:
+                                                                  'Cancelar Reserva',
+                                                              options:
+                                                                  FFButtonOptions(
+                                                                height: 40.0,
+                                                                padding: EdgeInsetsDirectional
+                                                                    .fromSTEB(
+                                                                        16.0,
+                                                                        0.0,
+                                                                        16.0,
+                                                                        0.0),
+                                                                iconPadding:
+                                                                    EdgeInsetsDirectional
+                                                                        .fromSTEB(
                                                                             0.0,
+                                                                            0.0,
+                                                                            0.0,
+                                                                            0.0),
+                                                                color: Colors
+                                                                    .white,
+                                                                textStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .titleSmall
+                                                                    .override(
+                                                                      font: GoogleFonts
+                                                                          .interTight(
                                                                         fontWeight: FlutterFlowTheme.of(context)
                                                                             .titleSmall
                                                                             .fontWeight,
@@ -564,26 +683,43 @@ class _ConsultaryCancelarMisReservasWidgetState
                                                                             .titleSmall
                                                                             .fontStyle,
                                                                       ),
-                                                              elevation: 0.0,
-                                                              borderSide:
-                                                                  BorderSide(
-                                                                color: Color(
-                                                                    0xE2059787),
-                                                                width: 2.0,
+                                                                      color: Color(
+                                                                          0xE2059787),
+                                                                      fontSize:
+                                                                          12.0,
+                                                                      letterSpacing:
+                                                                          0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontStyle,
+                                                                    ),
+                                                                elevation: 0.0,
+                                                                borderSide:
+                                                                    BorderSide(
+                                                                  color: Color(
+                                                                      0xE2059787),
+                                                                  width: 2.0,
+                                                                ),
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            8.0),
                                                               ),
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          8.0),
                                                             ),
-                                                          ),
-                                                      ].divide(SizedBox(
-                                                          height: 5.0)),
+                                                        ].divide(SizedBox(
+                                                            height: 4.0)),
+                                                      ),
                                                     ),
-                                                  ),
-                                                ],
-                                              );
-                                            },
+                                                  ].divide(
+                                                      SizedBox(width: 12.0)),
+                                                );
+                                              },
+                                            ),
                                           ),
                                         ),
                                       );
@@ -593,8 +729,7 @@ class _ConsultaryCancelarMisReservasWidgetState
                               ),
                             ),
                           ),
-                        ],
-                      ),
+                      ],
                     ),
                   ),
                 ),

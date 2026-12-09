@@ -1,3 +1,76 @@
 {
-  "indexes": []
+  "indexes": [
+    {
+      "collectionGroup": "notificaciones",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "destinatarioRef",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "tipoNotificacion",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "createdAt",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "reservas",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "consumidorRef",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "estadoReserva",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "horaLimiteRetiro",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "reservas",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "consumidorRef",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "createdAt",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "reservas",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "consumidorRef",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "recordatorioEnviado",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "estadoReserva",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "horaLimiteRetiro",
+          "order": "ASCENDING"
+        }
+      ]
+    }
+  ]
 }

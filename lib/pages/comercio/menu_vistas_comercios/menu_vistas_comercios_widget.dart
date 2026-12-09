@@ -104,63 +104,11 @@ class _MenuVistasComerciosWidgetState extends State<MenuVistasComerciosWidget> {
                                 highlightColor: Colors.transparent,
                                 onTap: () async {
                                   context.pushNamed(
-                                      ConsultarReservasRecibidasWidget
-                                          .routeName);
-                                },
-                                child: Material(
-                                  color: Colors.transparent,
-                                  child: ListTile(
-                                    title: Text(
-                                      'Actualizar estado de reserva',
-                                      textAlign: TextAlign.center,
-                                      style: FlutterFlowTheme.of(context)
-                                          .titleLarge
-                                          .override(
-                                            font: GoogleFonts.interTight(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleLarge
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleLarge
-                                                      .fontStyle,
-                                            ),
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleLarge
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleLarge
-                                                    .fontStyle,
-                                          ),
-                                    ),
-                                    tileColor:
-                                        FlutterFlowTheme.of(context).alternate,
-                                    dense: false,
-                                    contentPadding:
-                                        EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 12.0, 0.0),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(16.0),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              InkWell(
-                                splashColor: Colors.transparent,
-                                focusColor: Colors.transparent,
-                                hoverColor: Colors.transparent,
-                                highlightColor: Colors.transparent,
-                                onTap: () async {
-                                  context.pushNamed(
                                     ConsultarPublicacionesActivasWidget
                                         .routeName,
                                     queryParameters: {
                                       'modoEdicion': serializeParam(
-                                        false,
+                                        true,
                                         ParamType.bool,
                                       ),
                                     }.withoutNulls,
@@ -170,7 +118,7 @@ class _MenuVistasComerciosWidgetState extends State<MenuVistasComerciosWidget> {
                                   color: Colors.transparent,
                                   child: ListTile(
                                     title: Text(
-                                      'Consultar Publicaciones',
+                                      'Mis publicaciones',
                                       textAlign: TextAlign.center,
                                       style: FlutterFlowTheme.of(context)
                                           .titleLarge
@@ -223,65 +171,6 @@ class _MenuVistasComerciosWidgetState extends State<MenuVistasComerciosWidget> {
                                   child: ListTile(
                                     title: Text(
                                       'Consultar reservas recibidas',
-                                      textAlign: TextAlign.center,
-                                      style: FlutterFlowTheme.of(context)
-                                          .titleLarge
-                                          .override(
-                                            font: GoogleFonts.interTight(
-                                              fontWeight:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleLarge
-                                                      .fontWeight,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .titleLarge
-                                                      .fontStyle,
-                                            ),
-                                            letterSpacing: 0.0,
-                                            fontWeight:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleLarge
-                                                    .fontWeight,
-                                            fontStyle:
-                                                FlutterFlowTheme.of(context)
-                                                    .titleLarge
-                                                    .fontStyle,
-                                          ),
-                                    ),
-                                    tileColor:
-                                        FlutterFlowTheme.of(context).alternate,
-                                    dense: false,
-                                    contentPadding:
-                                        EdgeInsetsDirectional.fromSTEB(
-                                            12.0, 0.0, 12.0, 0.0),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(16.0),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              InkWell(
-                                splashColor: Colors.transparent,
-                                focusColor: Colors.transparent,
-                                hoverColor: Colors.transparent,
-                                highlightColor: Colors.transparent,
-                                onTap: () async {
-                                  context.pushNamed(
-                                    ConsultarPublicacionesActivasWidget
-                                        .routeName,
-                                    queryParameters: {
-                                      'modoEdicion': serializeParam(
-                                        true,
-                                        ParamType.bool,
-                                      ),
-                                    }.withoutNulls,
-                                  );
-                                },
-                                child: Material(
-                                  color: Colors.transparent,
-                                  child: ListTile(
-                                    title: Text(
-                                      'Modificar Publicación',
                                       textAlign: TextAlign.center,
                                       style: FlutterFlowTheme.of(context)
                                           .titleLarge
@@ -474,7 +363,7 @@ class _MenuVistasComerciosWidgetState extends State<MenuVistasComerciosWidget> {
                             ),
                           ),
                         ),
-                      ],
+                      ].divide(SizedBox(height: 5.0)),
                     ),
                   ),
                 ),

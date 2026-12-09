@@ -349,6 +349,8 @@ class _ActualizarEstadoDeReservaWidgetState
                                                                     .bodyLarge
                                                                     .fontStyle,
                                                               ),
+                                                              color:
+                                                                  Colors.black,
                                                               letterSpacing:
                                                                   0.0,
                                                               fontWeight:
@@ -449,6 +451,7 @@ class _ActualizarEstadoDeReservaWidgetState
                                                           .titleMedium
                                                           .fontStyle,
                                                 ),
+                                                color: Colors.black,
                                                 letterSpacing: 0.0,
                                                 fontWeight: FontWeight.bold,
                                                 fontStyle:
@@ -492,6 +495,7 @@ class _ActualizarEstadoDeReservaWidgetState
                                                             fontStyle: FontStyle
                                                                 .italic,
                                                           ),
+                                                          color: Colors.black,
                                                           letterSpacing: 0.0,
                                                           fontWeight:
                                                               FlutterFlowTheme.of(
@@ -514,33 +518,36 @@ class _ActualizarEstadoDeReservaWidgetState
                                                         EdgeInsets.all(4.0),
                                                     child: Text(
                                                       'Nuevo estado *',
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .titleMedium
-                                                              .override(
-                                                                font: GoogleFonts
-                                                                    .interTight(
-                                                                  fontWeight: FlutterFlowTheme.of(
+                                                      style: FlutterFlowTheme
+                                                              .of(context)
+                                                          .titleMedium
+                                                          .override(
+                                                            font: GoogleFonts
+                                                                .interTight(
+                                                              fontWeight:
+                                                                  FlutterFlowTheme.of(
                                                                           context)
                                                                       .titleMedium
                                                                       .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
+                                                              fontStyle:
+                                                                  FlutterFlowTheme.of(
                                                                           context)
                                                                       .titleMedium
                                                                       .fontStyle,
-                                                                ),
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
+                                                            ),
+                                                            color: Colors.black,
+                                                            letterSpacing: 0.0,
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
                                                                         context)
                                                                     .titleMedium
                                                                     .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
                                                                         context)
                                                                     .titleMedium
                                                                     .fontStyle,
-                                                              ),
+                                                          ),
                                                     ),
                                                   ),
                                                 ),
@@ -589,6 +596,7 @@ class _ActualizarEstadoDeReservaWidgetState
                                                                     .bodyMedium
                                                                     .fontStyle,
                                                           ),
+                                                          color: Colors.black,
                                                           letterSpacing: 0.0,
                                                           fontWeight:
                                                               FlutterFlowTheme.of(
@@ -667,6 +675,7 @@ class _ActualizarEstadoDeReservaWidgetState
                                                                     .titleMedium
                                                                     .fontStyle,
                                                           ),
+                                                          color: Colors.black,
                                                           letterSpacing: 0.0,
                                                           fontWeight:
                                                               FlutterFlowTheme.of(
@@ -726,7 +735,8 @@ class _ActualizarEstadoDeReservaWidgetState
                                                                       .labelMedium
                                                                       .fontStyle,
                                                                 ),
-                                                        hintText: 'TextField',
+                                                        hintText:
+                                                            'Escribe un comentario aquí...',
                                                         hintStyle:
                                                             FlutterFlowTheme.of(
                                                                     context)
@@ -813,34 +823,36 @@ class _ActualizarEstadoDeReservaWidgetState
                                                         fillColor:
                                                             Color(0xFFE2E9E0),
                                                       ),
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                font:
-                                                                    GoogleFonts
-                                                                        .inter(
-                                                                  fontWeight: FlutterFlowTheme.of(
+                                                      style: FlutterFlowTheme
+                                                              .of(context)
+                                                          .bodyMedium
+                                                          .override(
+                                                            font: GoogleFonts
+                                                                .inter(
+                                                              fontWeight:
+                                                                  FlutterFlowTheme.of(
                                                                           context)
                                                                       .bodyMedium
                                                                       .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
+                                                              fontStyle:
+                                                                  FlutterFlowTheme.of(
                                                                           context)
                                                                       .bodyMedium
                                                                       .fontStyle,
-                                                                ),
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
+                                                            ),
+                                                            color: Colors.black,
+                                                            letterSpacing: 0.0,
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
                                                                         context)
                                                                     .bodyMedium
                                                                     .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
                                                                         context)
                                                                     .bodyMedium
                                                                     .fontStyle,
-                                                              ),
+                                                          ),
                                                       cursorColor:
                                                           FlutterFlowTheme.of(
                                                                   context)

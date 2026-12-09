@@ -36,11 +36,6 @@ class ExcedentesRecord extends FirestoreRecord {
   String get descripcion => _descripcion ?? '';
   bool hasDescripcion() => _descripcion != null;
 
-  // "categoria" field.
-  Catergorias? _categoria;
-  Catergorias? get categoria => _categoria;
-  bool hasCategoria() => _categoria != null;
-
   // "cantidadInicial" field.
   int? _cantidadInicial;
   int get cantidadInicial => _cantidadInicial ?? 0;
@@ -86,14 +81,16 @@ class ExcedentesRecord extends FirestoreRecord {
   Estado? get estado => _estado;
   bool hasEstado() => _estado != null;
 
+  // "categoria" field.
+  String? _categoria;
+  String get categoria => _categoria ?? '';
+  bool hasCategoria() => _categoria != null;
+
   void _initializeFields() {
     _comercioRef = snapshotData['comercioRef'] as DocumentReference?;
     _comercioNombre = snapshotData['comercioNombre'] as String?;
     _nombre = snapshotData['nombre'] as String?;
     _descripcion = snapshotData['descripcion'] as String?;
-    _categoria = snapshotData['categoria'] is Catergorias
-        ? snapshotData['categoria']
-        : deserializeEnum<Catergorias>(snapshotData['categoria']);
     _cantidadInicial = castToType<int>(snapshotData['cantidadInicial']);
     _cantidadDisponibles = castToType<int>(snapshotData['cantidadDisponibles']);
     _precio = castToType<double>(snapshotData['precio']);
@@ -105,6 +102,7 @@ class ExcedentesRecord extends FirestoreRecord {
     _estado = snapshotData['estado'] is Estado
         ? snapshotData['estado']
         : deserializeEnum<Estado>(snapshotData['estado']);
+    _categoria = snapshotData['categoria'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -145,7 +143,6 @@ Map<String, dynamic> createExcedentesRecordData({
   String? comercioNombre,
   String? nombre,
   String? descripcion,
-  Catergorias? categoria,
   int? cantidadInicial,
   int? cantidadDisponibles,
   double? precio,
@@ -155,6 +152,7 @@ Map<String, dynamic> createExcedentesRecordData({
   String? fotoURL,
   DateTime? horaLimiteRetiro,
   Estado? estado,
+  String? categoria,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -162,7 +160,6 @@ Map<String, dynamic> createExcedentesRecordData({
       'comercioNombre': comercioNombre,
       'nombre': nombre,
       'descripcion': descripcion,
-      'categoria': categoria,
       'cantidadInicial': cantidadInicial,
       'cantidadDisponibles': cantidadDisponibles,
       'precio': precio,
@@ -172,6 +169,7 @@ Map<String, dynamic> createExcedentesRecordData({
       'fotoURL': fotoURL,
       'horaLimiteRetiro': horaLimiteRetiro,
       'estado': estado,
+      'categoria': categoria,
     }.withoutNulls,
   );
 
@@ -187,7 +185,6 @@ class ExcedentesRecordDocumentEquality implements Equality<ExcedentesRecord> {
         e1?.comercioNombre == e2?.comercioNombre &&
         e1?.nombre == e2?.nombre &&
         e1?.descripcion == e2?.descripcion &&
-        e1?.categoria == e2?.categoria &&
         e1?.cantidadInicial == e2?.cantidadInicial &&
         e1?.cantidadDisponibles == e2?.cantidadDisponibles &&
         e1?.precio == e2?.precio &&
@@ -196,7 +193,8 @@ class ExcedentesRecordDocumentEquality implements Equality<ExcedentesRecord> {
         e1?.updatedAt == e2?.updatedAt &&
         e1?.fotoURL == e2?.fotoURL &&
         e1?.horaLimiteRetiro == e2?.horaLimiteRetiro &&
-        e1?.estado == e2?.estado;
+        e1?.estado == e2?.estado &&
+        e1?.categoria == e2?.categoria;
   }
 
   @override
@@ -205,7 +203,6 @@ class ExcedentesRecordDocumentEquality implements Equality<ExcedentesRecord> {
         e?.comercioNombre,
         e?.nombre,
         e?.descripcion,
-        e?.categoria,
         e?.cantidadInicial,
         e?.cantidadDisponibles,
         e?.precio,
@@ -214,7 +211,8 @@ class ExcedentesRecordDocumentEquality implements Equality<ExcedentesRecord> {
         e?.updatedAt,
         e?.fotoURL,
         e?.horaLimiteRetiro,
-        e?.estado
+        e?.estado,
+        e?.categoria
       ]);
 
   @override

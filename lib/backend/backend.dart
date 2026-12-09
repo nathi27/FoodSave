@@ -7,10 +7,10 @@ import 'schema/util/firestore_util.dart';
 
 import 'schema/users_record.dart';
 import 'schema/comercios_record.dart';
-import 'schema/excedentes_record.dart';
 import 'schema/reservas_record.dart';
 import 'schema/notificaciones_record.dart';
 import 'schema/consumidores_record.dart';
+import 'schema/excedentes_record.dart';
 
 export 'dart:async' show StreamSubscription;
 export 'package:cloud_firestore/cloud_firestore.dart' hide Order, Type;
@@ -21,10 +21,10 @@ export 'schema/util/schema_util.dart';
 
 export 'schema/users_record.dart';
 export 'schema/comercios_record.dart';
-export 'schema/excedentes_record.dart';
 export 'schema/reservas_record.dart';
 export 'schema/notificaciones_record.dart';
 export 'schema/consumidores_record.dart';
+export 'schema/excedentes_record.dart';
 
 /// Functions to query UsersRecords (as a Stream and as a Future).
 Future<int> queryUsersRecordCount({
@@ -95,43 +95,6 @@ Future<List<ComerciosRecord>> queryComerciosRecordOnce({
     queryCollectionOnce(
       ComerciosRecord.collection,
       ComerciosRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-/// Functions to query ExcedentesRecords (as a Stream and as a Future).
-Future<int> queryExcedentesRecordCount({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-}) =>
-    queryCollectionCount(
-      ExcedentesRecord.collection,
-      queryBuilder: queryBuilder,
-      limit: limit,
-    );
-
-Stream<List<ExcedentesRecord>> queryExcedentesRecord({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollection(
-      ExcedentesRecord.collection,
-      ExcedentesRecord.fromSnapshot,
-      queryBuilder: queryBuilder,
-      limit: limit,
-      singleRecord: singleRecord,
-    );
-
-Future<List<ExcedentesRecord>> queryExcedentesRecordOnce({
-  Query Function(Query)? queryBuilder,
-  int limit = -1,
-  bool singleRecord = false,
-}) =>
-    queryCollectionOnce(
-      ExcedentesRecord.collection,
-      ExcedentesRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,
@@ -243,6 +206,43 @@ Future<List<ConsumidoresRecord>> queryConsumidoresRecordOnce({
     queryCollectionOnce(
       ConsumidoresRecord.collection,
       ConsumidoresRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+/// Functions to query ExcedentesRecords (as a Stream and as a Future).
+Future<int> queryExcedentesRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      ExcedentesRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<ExcedentesRecord>> queryExcedentesRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      ExcedentesRecord.collection,
+      ExcedentesRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<ExcedentesRecord>> queryExcedentesRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      ExcedentesRecord.collection,
+      ExcedentesRecord.fromSnapshot,
       queryBuilder: queryBuilder,
       limit: limit,
       singleRecord: singleRecord,

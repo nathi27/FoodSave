@@ -1,11 +1,13 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
-import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/form_field_controller.dart';
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -141,9 +143,7 @@ class _ConsultarPublicacionesActivasWidgetState
                                                 EdgeInsetsDirectional.fromSTEB(
                                                     0.0, 50.0, 0.0, 0.0),
                                             child: Text(
-                                              widget.modoEdicion!
-                                                  ? 'Modificar Publicación'
-                                                  : 'Mis Publicaciones',
+                                              'Mis Publicaciones',
                                               style:
                                                   FlutterFlowTheme.of(context)
                                                       .titleMedium
@@ -223,11 +223,11 @@ class _ConsultarPublicacionesActivasWidgetState
                                                 focusNode:
                                                     _model.searchBarFocusNode,
                                                 textCapitalization:
-                                                    TextCapitalization.words,
+                                                    TextCapitalization.none,
                                                 obscureText: false,
                                                 decoration: InputDecoration(
                                                   labelText:
-                                                      'Busca productos..',
+                                                      'Busca productos...',
                                                   labelStyle: FlutterFlowTheme
                                                           .of(context)
                                                       .labelMedium
@@ -345,13 +345,6 @@ class _ConsultarPublicacionesActivasWidgetState
                                                       EdgeInsetsDirectional
                                                           .fromSTEB(24.0, 24.0,
                                                               20.0, 24.0),
-                                                  prefixIcon: Icon(
-                                                    Icons.search,
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .secondaryText,
-                                                    size: 16.0,
-                                                  ),
                                                 ),
                                                 style: FlutterFlowTheme.of(
                                                         context)
@@ -396,7 +389,7 @@ class _ConsultarPublicacionesActivasWidgetState
                                                         text: newValue.text
                                                             .toCapitalization(
                                                                 TextCapitalization
-                                                                    .words),
+                                                                    .none),
                                                       );
                                                     }),
                                                 ],
@@ -442,7 +435,7 @@ class _ConsultarPublicacionesActivasWidgetState
                                                 child: Padding(
                                                   padding: EdgeInsets.all(15.0),
                                                   child: Text(
-                                                    'Productos Disponibles',
+                                                    'Mis excedentes',
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
@@ -472,6 +465,92 @@ class _ConsultarPublicacionesActivasWidgetState
                                                   ),
                                                 ),
                                               ),
+                                              FlutterFlowDropDown<String>(
+                                                controller: _model
+                                                        .dropDownEstadoValueController ??=
+                                                    FormFieldController<String>(
+                                                  _model.dropDownEstadoValue ??=
+                                                      'Todos',
+                                                ),
+                                                options: [
+                                                  'Todos',
+                                                  'Activo',
+                                                  'Agotado',
+                                                  'NoDisponible',
+                                                  'Vencido'
+                                                ],
+                                                onChanged: (val) async {
+                                                  safeSetState(() => _model
+                                                          .dropDownEstadoValue =
+                                                      val);
+                                                  if (_model
+                                                          .dropDownEstadoValue ==
+                                                      'Todos') {
+                                                    _model.estadoFiltro = null;
+                                                    safeSetState(() {});
+                                                  } else {
+                                                    _model.estadoFiltro = functions
+                                                        .convertirEstado(_model
+                                                            .dropDownEstadoValue);
+                                                    safeSetState(() {});
+                                                  }
+                                                },
+                                                width: 150.0,
+                                                height: 40.0,
+                                                textStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font:
+                                                              GoogleFonts.inter(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          fontSize: 12.0,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                hintText: 'Filtrar estado',
+                                                icon: Icon(
+                                                  Icons
+                                                      .keyboard_arrow_down_rounded,
+                                                  color: FlutterFlowTheme.of(
+                                                          context)
+                                                      .secondaryText,
+                                                  size: 24.0,
+                                                ),
+                                                fillColor:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryBackground,
+                                                elevation: 2.0,
+                                                borderColor: Colors.transparent,
+                                                borderWidth: 0.0,
+                                                borderRadius: 8.0,
+                                                margin: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        12.0, 0.0, 12.0, 0.0),
+                                                hidesUnderline: true,
+                                                isOverButton: false,
+                                                isSearchable: false,
+                                                isMultiSelect: false,
+                                              ),
                                             ],
                                           ),
                                         ),
@@ -500,9 +579,9 @@ class _ConsultarPublicacionesActivasWidgetState
                                                               excedentesRecord
                                                                   .where(
                                                                     'estado',
-                                                                    isEqualTo: Estado
-                                                                            .Activo
-                                                                        .serialize(),
+                                                                    isEqualTo: _model
+                                                                        .estadoFiltro
+                                                                        ?.serialize(),
                                                                   )
                                                                   .where(
                                                                     'nombre',

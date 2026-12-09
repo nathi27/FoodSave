@@ -1,4 +1,3 @@
-import '/backend/schema/enums/enums.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
 import '/index.dart';
@@ -10,9 +9,13 @@ class VisualizarExcedentesDisponiblesModel
     extends FlutterFlowModel<VisualizarExcedentesDisponiblesWidget> {
   ///  Local state fields for this page.
 
-  Catergorias? categoriaSeleccionada;
+  String? categoriaSeleccionada;
 
   String? busquedaExcedente;
+
+  String? comercioSeleccionado;
+
+  String? ordenPrecio;
 
   ///  State fields for stateful widgets in this page.
 
@@ -20,9 +23,15 @@ class VisualizarExcedentesDisponiblesModel
   FocusNode? searchBarFocusNode;
   TextEditingController? searchBarTextController;
   String? Function(BuildContext, String?)? searchBarTextControllerValidator;
-  // State field(s) for DropDown widget.
-  String? dropDownValue;
-  FormFieldController<String>? dropDownValueController;
+  // State field(s) for DropDownCategora widget.
+  String? dropDownCategoraValue;
+  FormFieldController<String>? dropDownCategoraValueController;
+  // State field(s) for DropDownComercio widget.
+  String? dropDownComercioValue;
+  FormFieldController<String>? dropDownComercioValueController;
+  // State field(s) for DropDownOrdenporprecio widget.
+  String? dropDownOrdenporprecioValue;
+  FormFieldController<String>? dropDownOrdenporprecioValueController;
 
   @override
   void initState(BuildContext context) {}
